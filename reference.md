@@ -1518,6 +1518,7 @@ await client.Clients.ListAsync(
         AppType = "app_type",
         ExternalClientId = "external_client_id",
         AgentId = "agent_id",
+        WorkloadIdentityIssuerId = "workload_identity_issuer_id",
         Q = "q",
     }
 );
@@ -6743,6 +6744,309 @@ await client.NetworkAcls.UpdateAsync("id", new UpdateNetworkAclRequestContent())
 </dl>
 </details>
 
+## OrganizationTemplates
+<details><summary><code>client.OrganizationTemplates.<a href="/src/Auth0.ManagementApi/OrganizationTemplates/OrganizationTemplatesClient.cs">ListAsync</a>(ListOrganizationTemplatesRequestParameters { ... }) -> Pager&lt;OrganizationTemplate&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve a list of Organization Templates. This endpoint supports Checkpoint pagination. Results are returned in a stable order, sorted by their identifier (`id`) in ascending order.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.OrganizationTemplates.ListAsync(
+    new ListOrganizationTemplatesRequestParameters { From = "from", Take = 1 }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `ListOrganizationTemplatesRequestParameters` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.OrganizationTemplates.<a href="/src/Auth0.ManagementApi/OrganizationTemplates/OrganizationTemplatesClient.cs">CreateAsync</a>(CreateOrganizationTemplateRequestContent { ... }) -> WithRawResponseTask&lt;OrganizationTemplate&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create an Organization Template.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.OrganizationTemplates.CreateAsync(
+    new CreateOrganizationTemplateRequestContent
+    {
+        Name = "name",
+        OrganizationDeletionBehavior = OrganizationDeletionBehaviorEnum.Allow,
+        EnforcePermissionCeiling = true,
+        EnforceSelfAssignmentRestriction = true,
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `CreateOrganizationTemplateRequestContent` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.OrganizationTemplates.<a href="/src/Auth0.ManagementApi/OrganizationTemplates/OrganizationTemplatesClient.cs">GetAsync</a>(id) -> WithRawResponseTask&lt;OrganizationTemplate&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve details about a single Organization Template specified by ID.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.OrganizationTemplates.GetAsync("id");
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — Organization Template identifier.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.OrganizationTemplates.<a href="/src/Auth0.ManagementApi/OrganizationTemplates/OrganizationTemplatesClient.cs">UpdateAsync</a>(id, UpdateOrganizationTemplateRequestContent { ... }) -> WithRawResponseTask&lt;OrganizationTemplate&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update the details of a specific Organization Template.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.OrganizationTemplates.UpdateAsync(
+    "id",
+    new UpdateOrganizationTemplateRequestContent()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — Organization Template identifier.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `UpdateOrganizationTemplateRequestContent` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.OrganizationTemplates.<a href="/src/Auth0.ManagementApi/OrganizationTemplates/OrganizationTemplatesClient.cs">ListOrganizationsAsync</a>(id, ListTemplateOrganizationsRequestParameters { ... }) -> Pager&lt;OrganizationTemplateAssignedOrganization&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve a list of organizations assigned to an Organization Template. This endpoint supports Checkpoint pagination. Results are returned in a stable order, sorted by their identifier (`id`) in ascending order.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.OrganizationTemplates.ListOrganizationsAsync(
+    "id",
+    new ListTemplateOrganizationsRequestParameters { From = "from", Take = 1 }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — The ID of the organization template.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `ListTemplateOrganizationsRequestParameters` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Organizations
 <details><summary><code>client.Organizations.<a href="/src/Auth0.ManagementApi/Organizations/OrganizationsClient.cs">ListAsync</a>(ListOrganizationsRequestParameters { ... }) -> Pager&lt;Organization&gt;</code></summary>
 <dl>
@@ -8393,6 +8697,8 @@ await client.ResourceServers.UpdateAsync("id", new UpdateResourceServerRequestCo
 Retrieve a list of roles. Includes roles created in your tenant and, when `owner_id=auth0` is supplied, Auth0-managed System Roles.
 
 **Note**: The returned list does not include standard roles available for tenant members, such as Admin or Support Access.
+
+**Note**: When `include_totals=true`, the response may include a `total_is_capped` boolean. When `true`, `total` is a lower bound and the actual number of roles may be greater.
 </dd>
 </dl>
 </dd>
@@ -11661,6 +11967,292 @@ await client.Users.RevokeAccessAsync("id", new RevokeUserAccessRequestContent())
 </dl>
 </details>
 
+## WorkloadIdentityIssuers
+<details><summary><code>client.WorkloadIdentityIssuers.<a href="/src/Auth0.ManagementApi/WorkloadIdentityIssuers/WorkloadIdentityIssuersClient.cs">ListAsync</a>(ListWorkloadIdentityIssuersRequestParameters { ... }) -> Pager&lt;WorkloadIdentityIssuer&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List the tenant's workload identity issuers, newest first by <code>created_at</code>. Uses checkpoint pagination: pass the <code>next</code> cursor from a previous response as the <code>from</code> query parameter to retrieve the following page.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.WorkloadIdentityIssuers.ListAsync(
+    new ListWorkloadIdentityIssuersRequestParameters { From = "from", Take = 1 }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `ListWorkloadIdentityIssuersRequestParameters` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.WorkloadIdentityIssuers.<a href="/src/Auth0.ManagementApi/WorkloadIdentityIssuers/WorkloadIdentityIssuersClient.cs">CreateAsync</a>(CreateWorkloadIdentityIssuerRequestContent { ... }) -> WithRawResponseTask&lt;WorkloadIdentityIssuer&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a workload identity issuer for the tenant. A tenant may hold at most 10 issuers, and the <code>issuer</code> URL is unique per tenant, so a duplicate returns <code>409 Conflict</code>.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.WorkloadIdentityIssuers.CreateAsync(
+    new CreateWorkloadIdentityIssuerRequestContent { Issuer = "issuer", JwksUri = "jwks_uri" }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `CreateWorkloadIdentityIssuerRequestContent` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.WorkloadIdentityIssuers.<a href="/src/Auth0.ManagementApi/WorkloadIdentityIssuers/WorkloadIdentityIssuersClient.cs">GetAsync</a>(issuerId) -> WithRawResponseTask&lt;WorkloadIdentityIssuer&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve a single workload identity issuer by its identifier. Returns <code>404</code> if no issuer with the given ID exists for the tenant.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.WorkloadIdentityIssuers.GetAsync("issuer_id");
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**issuerId:** `string` — ID of the workload identity issuer.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.WorkloadIdentityIssuers.<a href="/src/Auth0.ManagementApi/WorkloadIdentityIssuers/WorkloadIdentityIssuersClient.cs">DeleteAsync</a>(issuerId) -> WithRawResponseTask</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete a workload identity issuer. Idempotent: returns <code>204 No Content</code> whether or not an issuer with the given ID existed. Deleting an issuer that a client is still associated with returns <code>409 Conflict</code>.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.WorkloadIdentityIssuers.DeleteAsync("issuer_id");
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**issuerId:** `string` — ID of the workload identity issuer.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.WorkloadIdentityIssuers.<a href="/src/Auth0.ManagementApi/WorkloadIdentityIssuers/WorkloadIdentityIssuersClient.cs">UpdateAsync</a>(issuerId, UpdateWorkloadIdentityIssuerRequestContent { ... }) -> WithRawResponseTask&lt;WorkloadIdentityIssuer&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update a workload identity issuer. Omitted top-level fields remain unchanged, and a supplied <code>mappings</code> replaces the stored array. <code>issuer</code> and <code>jwks_uri</code> cannot be cleared.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.WorkloadIdentityIssuers.UpdateAsync(
+    "issuer_id",
+    new UpdateWorkloadIdentityIssuerRequestContent()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**issuerId:** `string` — ID of the workload identity issuer.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `UpdateWorkloadIdentityIssuerRequestContent` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Actions Versions
 <details><summary><code>client.Actions.Versions.<a href="/src/Auth0.ManagementApi/Actions/Versions/VersionsClient.cs">ListAsync</a>(actionId, ListActionVersionsRequestParameters { ... }) -> Pager&lt;ActionVersion&gt;</code></summary>
 <dl>
@@ -14441,7 +15033,7 @@ await client.Branding.Phone.Templates.UpdateAsync("id", new UpdatePhoneTemplateR
 </dl>
 </details>
 
-<details><summary><code>client.Branding.Phone.Templates.<a href="/src/Auth0.ManagementApi/Branding/Phone/Templates/TemplatesClient.cs">ResetAsync</a>(id, object { ... }) -> WithRawResponseTask&lt;ResetPhoneTemplateResponseContent&gt;</code></summary>
+<details><summary><code>client.Branding.Phone.Templates.<a href="/src/Auth0.ManagementApi/Branding/Phone/Templates/TemplatesClient.cs">ResetAsync</a>(id, ResetPhoneTemplateRequestContent { ... }) -> WithRawResponseTask&lt;ResetPhoneTemplateResponseContent&gt;</code></summary>
 <dl>
 <dd>
 
@@ -14454,10 +15046,7 @@ await client.Branding.Phone.Templates.UpdateAsync("id", new UpdatePhoneTemplateR
 <dd>
 
 ```csharp
-await client.Branding.Phone.Templates.ResetAsync(
-    "id",
-    new Dictionary<object, object?>() { { "key", "value" } }
-);
+await client.Branding.Phone.Templates.ResetAsync("id", new ResetPhoneTemplateRequestContent());
 ```
 </dd>
 </dl>
@@ -14480,7 +15069,7 @@ await client.Branding.Phone.Templates.ResetAsync(
 <dl>
 <dd>
 
-**request:** `object` 
+**request:** `ResetPhoneTemplateRequestContent` 
     
 </dd>
 </dl>
@@ -24470,6 +25059,191 @@ await client.Organizations.Members.DeleteAsync(
 <dd>
 
 **request:** `DeleteOrganizationMembersRequestContent` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Organizations OrganizationTemplate
+<details><summary><code>client.Organizations.OrganizationTemplate.<a href="/src/Auth0.ManagementApi/Organizations/OrganizationTemplate/OrganizationTemplateClient.cs">GetAsync</a>(id) -> WithRawResponseTask&lt;OrganizationTemplate&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve the organization template assigned to a specific organization. Returns the template object if one is explicitly assigned, or a 404 if no template is assigned.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Organizations.OrganizationTemplate.GetAsync("id");
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — ID of the organization.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Organizations.OrganizationTemplate.<a href="/src/Auth0.ManagementApi/Organizations/OrganizationTemplate/OrganizationTemplateClient.cs">AssignOrganizationTemplateAsync</a>(id, templateId) -> WithRawResponseTask</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Assign an Organization Template to an organization.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Organizations.OrganizationTemplate.AssignOrganizationTemplateAsync(
+    "id",
+    "template_id"
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — The ID of the organization.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**templateId:** `string` — The ID of the organization template to assign.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Organizations.OrganizationTemplate.<a href="/src/Auth0.ManagementApi/Organizations/OrganizationTemplate/OrganizationTemplateClient.cs">UnassignOrganizationTemplateAsync</a>(id, templateId) -> WithRawResponseTask</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Remove an Organization Template assignment from an organization.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Organizations.OrganizationTemplate.UnassignOrganizationTemplateAsync(
+    "id",
+    "template_id"
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — The ID of the organization.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**templateId:** `string` — The ID of the organization template to unassign.
     
 </dd>
 </dl>

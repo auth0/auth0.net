@@ -148,6 +148,7 @@ public class ListTest : BaseMockServerTest
                     .WithParam("app_type", "app_type")
                     .WithParam("external_client_id", "external_client_id")
                     .WithParam("agent_id", "agent_id")
+                    .WithParam("workload_identity_issuer_id", "workload_identity_issuer_id")
                     .WithParam("q", "q")
                     .UsingGet()
             )
@@ -171,6 +172,7 @@ public class ListTest : BaseMockServerTest
                 AppType = "app_type",
                 ExternalClientId = "external_client_id",
                 AgentId = "agent_id",
+                WorkloadIdentityIssuerId = "workload_identity_issuer_id",
                 Q = "q",
             }
         );

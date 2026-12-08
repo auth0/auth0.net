@@ -65,7 +65,7 @@ public partial class ClientsClient : IClientsClient
         CancellationToken cancellationToken = default
     )
     {
-        var _queryString = new Auth0.ManagementApi.Core.QueryStringBuilder.Builder(capacity: 11)
+        var _queryString = new Auth0.ManagementApi.Core.QueryStringBuilder.Builder(capacity: 12)
             .Add("fields", request.Fields.IsDefined ? request.Fields.Value : null)
             .Add(
                 "include_fields",
@@ -88,6 +88,12 @@ public partial class ClientsClient : IClientsClient
                 request.ExternalClientId.IsDefined ? request.ExternalClientId.Value : null
             )
             .Add("agent_id", request.AgentId.IsDefined ? request.AgentId.Value : null)
+            .Add(
+                "workload_identity_issuer_id",
+                request.WorkloadIdentityIssuerId.IsDefined
+                    ? request.WorkloadIdentityIssuerId.Value
+                    : null
+            )
             .Add("q", request.Q.IsDefined ? request.Q.Value : null)
             .MergeAdditional(options?.AdditionalQueryParameters)
             .Build();
@@ -1551,6 +1557,7 @@ public partial class ClientsClient : IClientsClient
     ///         AppType = "app_type",
     ///         ExternalClientId = "external_client_id",
     ///         AgentId = "agent_id",
+    ///         WorkloadIdentityIssuerId = "workload_identity_issuer_id",
     ///         Q = "q",
     ///     }
     /// );

@@ -22,6 +22,9 @@ public class ListTest : BaseMockServerTest
                   "enabled_features": [
                     "scim"
                   ],
+                  "domain_aliases_config": {
+                    "domain_verification": "none"
+                  },
                   "cross_app_access_resource_app": {
                     "status": {
                       "default_value": "enabled"

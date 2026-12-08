@@ -20,14 +20,16 @@ public class CreateTest : BaseMockServerTest
 
         const string mockResponse = """
             {
-              "id": "id",
+              "grant_id": "grant_id",
               "client_id": "client_id",
               "audience": "audience",
               "scope": [
                 "scope"
               ],
               "organization_usage": "deny",
-              "allow_any_organization": true
+              "allow_any_organization": true,
+              "subject_type": "client",
+              "allow_all_scopes": true
             }
             """;
 

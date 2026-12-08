@@ -67,6 +67,7 @@ public partial class ManagementApiClient : IManagementApiClient
         LogStreams = new LogStreamsClient(_client);
         Logs = new LogsClient(_client);
         NetworkAcls = new NetworkAclsClient(_client);
+        OrganizationTemplates = new OrganizationTemplatesClient(_client);
         Organizations = new OrganizationsClient(_client);
         Portals = new PortalsClient(_client);
         Prompts = new PromptsClient(_client);
@@ -85,6 +86,7 @@ public partial class ManagementApiClient : IManagementApiClient
         UserAttributeProfiles = new UserAttributeProfilesClient(_client);
         UserBlocks = new UserBlocksClient(_client);
         Users = new UsersClient(_client);
+        WorkloadIdentityIssuers = new WorkloadIdentityIssuersClient(_client);
         Anomaly = new AnomalyClient(_client);
         AttackProtection = new AttackProtectionClient(_client);
         Emails = new EmailsClient(_client);
@@ -141,6 +143,8 @@ public partial class ManagementApiClient : IManagementApiClient
 
     public INetworkAclsClient NetworkAcls { get; }
 
+    public IOrganizationTemplatesClient OrganizationTemplates { get; }
+
     public IOrganizationsClient Organizations { get; }
 
     public IPortalsClient Portals { get; }
@@ -176,6 +180,8 @@ public partial class ManagementApiClient : IManagementApiClient
     public IUserBlocksClient UserBlocks { get; }
 
     public IUsersClient Users { get; }
+
+    public IWorkloadIdentityIssuersClient WorkloadIdentityIssuers { get; }
 
     public IAnomalyClient Anomaly { get; }
 
