@@ -102,14 +102,20 @@ generations:
     cli_version: unknown
     generator_versions:
       fernapi/fern-csharp-sdk: 2.92.4
-current_generation: eeee1278313620cf9d215cfcbfc4002a139d52a1
+  - commit_sha: cb671d35dcd9ef1f187144d612c293f4ec73b428
+    tree_hash: acbc38264696e9d67c4c02aa9a77234f5e10701d
+    timestamp: 2026-12-08T05:40:57.648Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-csharp-sdk: 2.92.4
+current_generation: cb671d35dcd9ef1f187144d612c293f4ec73b428
 patches:
   - id: patch-4a7a2c3e
     content_hash: sha256:afae223b4593598543491ca12e36149571f886b494dcf4311dcea092548f7bd0
     original_commit: 4a7a2c3e44bfc06c1f164a3c6ef0ae748ce3075b
     original_message: Adds extension to convert UserDateSchema to DateTime
     original_author: Kailash B <kailash.b@okta.com>
-    base_generation: eeee1278313620cf9d215cfcbfc4002a139d52a1
+    base_generation: cb671d35dcd9ef1f187144d612c293f4ec73b428
     files:
       - tests/Auth0.ManagementApi.Test/Unit/Extensions/UserDateSchemaExtensionsTest.cs
     patch_content: |
@@ -317,7 +323,7 @@ patches:
     original_commit: f898e213a3bde5c59096e7f5eb940e6fd76c26d8
     original_message: Customer customizations (composite)
     original_author: composite
-    base_generation: eeee1278313620cf9d215cfcbfc4002a139d52a1
+    base_generation: cb671d35dcd9ef1f187144d612c293f4ec73b428
     files:
       - src/Auth0.ManagementApi/Core/JsonConfiguration.cs
       - tests/Auth0.ManagementApi.Test/Auth0.ManagementApi.Test.csproj
@@ -731,7 +737,7 @@ patches:
     original_commit: a4ee94c4b6b4ad1f881465e6680286ef144d2b4f
     original_message: "mgmt: Removed unwanted files"
     original_author: Kailash B <kailash.b@okta.com>
-    base_generation: eeee1278313620cf9d215cfcbfc4002a139d52a1
+    base_generation: cb671d35dcd9ef1f187144d612c293f4ec73b428
     files:
       - tests/Auth0.ManagementApi.Test/Unit/Extensions/UserDateSchemaExtensionsTest.cs
     patch_content: |
@@ -939,7 +945,7 @@ patches:
     original_commit: f2415ebd2fef2e96471b0d89fbcb35fadec37c0c
     original_message: "chore: Adds CLAUDE.md and AGENTS.md"
     original_author: Kailash B <kailash.b@okta.com>
-    base_generation: eeee1278313620cf9d215cfcbfc4002a139d52a1
+    base_generation: cb671d35dcd9ef1f187144d612c293f4ec73b428
     files:
       - references/code-style.md
       - references/commands.md
@@ -1405,7 +1411,7 @@ patches:
     original_commit: c551b36c72ddde8c84bff167b318fcf6d15a9e31
     original_message: "build: Build fix"
     original_author: Kailash B <kailash.b@okta.com>
-    base_generation: eeee1278313620cf9d215cfcbfc4002a139d52a1
+    base_generation: cb671d35dcd9ef1f187144d612c293f4ec73b428
     files:
       - src/Auth0.ManagementApi/Core/Public/ClientOptions.cs
       - tests/Auth0.ManagementApi.Test/Unit/Extensions/UserDateSchemaExtensionsTest.cs
@@ -1724,7 +1730,7 @@ patches:
     original_commit: 83707d13089d52e2aa94a37c46a9d430efbfaab1
     original_message: "build: Build fix"
     original_author: Kailash B <kailash.b@okta.com>
-    base_generation: eeee1278313620cf9d215cfcbfc4002a139d52a1
+    base_generation: cb671d35dcd9ef1f187144d612c293f4ec73b428
     files:
       - src/Auth0.ManagementApi/Core/Public/ClientOptions.cs
       - tests/Auth0.ManagementApi.Test/Unit/Extensions/UserDateSchemaExtensionsTest.cs
@@ -2038,3 +2044,98 @@ patches:
             }
         }
     user_owned: true
+  - id: patch-46f0a505
+    content_hash: sha256:90036c9ad56a8a237bd2eb7a12cc556d640046d03e81996cb816d73548303e63
+    original_commit: 46f0a50535dbb7bd96bed2c1f9bdcc8c64c75ca8
+    original_message: "mgmt: Bump System.Net.ServerSentEvents to 9.0.23 (#1155)"
+    original_author: Kailash B <kaish95@gmail.com>
+    base_generation: cb671d35dcd9ef1f187144d612c293f4ec73b428
+    files:
+      - src/Auth0.ManagementApi/Auth0.ManagementApi.csproj
+    patch_content: |
+      diff --git a/src/Auth0.ManagementApi/Auth0.ManagementApi.csproj b/src/Auth0.ManagementApi/Auth0.ManagementApi.csproj
+      index b7803fad..066adfa6 100644
+      --- a/src/Auth0.ManagementApi/Auth0.ManagementApi.csproj
+      +++ b/src/Auth0.ManagementApi/Auth0.ManagementApi.csproj
+      @@ -42,7 +42,7 @@
+             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+             <PrivateAssets>all</PrivateAssets>
+           </PackageReference>
+      -    <PackageReference Include="System.Net.ServerSentEvents" Version="9.0.14" />
+      +    <PackageReference Include="System.Net.ServerSentEvents" Version="9.0.23" />
+         </ItemGroup>
+         <ItemGroup Condition="!$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))">
+           <PackageReference Include="System.Text.Json" Version="9.0.9" />
+    theirs_snapshot:
+      src/Auth0.ManagementApi/Auth0.ManagementApi.csproj: |
+        <Project Sdk="Microsoft.NET.Sdk">
+          <PropertyGroup>
+            <PackageId>Auth0.ManagementApi</PackageId>
+            <TargetFrameworks>net462;net8.0;net9.0;netstandard2.0</TargetFrameworks>
+            <ImplicitUsings>enable</ImplicitUsings>
+            <LangVersion>12</LangVersion>
+            <Nullable>enable</Nullable>
+            <Version>7.50.0</Version>
+            <AssemblyVersion>$(Version)</AssemblyVersion>
+            <FileVersion>$(Version)</FileVersion>
+            <PackageReadmeFile Condition="Exists('..\..\README.md')">README.md</PackageReadmeFile>
+            <GenerateDocumentationFile>true</GenerateDocumentationFile>
+            <NoWarn>$(NoWarn);CS1591</NoWarn>
+            <PackageProjectUrl>https://github.com/auth0/auth0.net</PackageProjectUrl>
+            <RepositoryUrl>https://github.com/auth0/auth0.net</RepositoryUrl>
+            <RepositoryType>git</RepositoryType>
+            <PolySharpIncludeRuntimeSupportedAttributes>true</PolySharpIncludeRuntimeSupportedAttributes>
+          </PropertyGroup>
+
+          <PropertyGroup>
+            <UsePortableDateOnly>false</UsePortableDateOnly>
+          </PropertyGroup>
+          <PropertyGroup Condition="'$(TargetFramework)' == 'net462' Or '$(TargetFramework)' == 'netstandard2.0'">
+            <DefineConstants>$(DefineConstants);USE_PORTABLE_DATE_ONLY</DefineConstants>
+            <UsePortableDateOnly>true</UsePortableDateOnly>
+          </PropertyGroup>
+          <ItemGroup Condition="'$(TargetFramework)' == 'net462' Or '$(TargetFramework)' == 'netstandard2.0'">
+            <Using Include="System.Net.Http" />
+            <Using Include="System.Collections.Generic" />
+            <Using Include="System.Linq" />
+            <Using Include="System.Threading" />
+            <Using Include="System.Threading.Tasks" />
+          </ItemGroup>
+          <ItemGroup Condition="'$(UsePortableDateOnly)' == 'true'">
+            <PackageReference Include="Portable.System.DateTimeOnly" Version="9.0.1" />
+          </ItemGroup>
+          <ItemGroup Condition="'$(UsePortableDateOnly)' == 'false'">
+            <Compile Remove="Core\DateOnlyConverter.cs" />
+          </ItemGroup>
+          <ItemGroup>
+            <PackageReference Include="PolySharp" Version="1.15.0">
+              <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+              <PrivateAssets>all</PrivateAssets>
+            </PackageReference>
+            <PackageReference Include="System.Net.ServerSentEvents" Version="9.0.23" />
+          </ItemGroup>
+          <ItemGroup Condition="!$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))">
+            <PackageReference Include="System.Text.Json" Version="9.0.9" />
+            <PackageReference Include="System.Net.Http" Version="[4.3.4,)" />
+          </ItemGroup>
+
+          <ItemGroup>
+            <None
+              Include="..\..\README.md"
+              Pack="true"
+              PackagePath=""
+              Condition="Exists('..\..\README.md')"
+            />
+          </ItemGroup>
+
+          <ItemGroup>
+            <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+              <_Parameter1>Auth0.ManagementApi.Test</_Parameter1>
+            </AssemblyAttribute>
+          </ItemGroup>
+
+          <Import
+            Project="Auth0.ManagementApi.Custom.props"
+            Condition="Exists('Auth0.ManagementApi.Custom.props')"
+          />
+        </Project>
