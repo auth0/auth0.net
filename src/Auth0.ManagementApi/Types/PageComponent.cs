@@ -100,6 +100,15 @@ public record PageComponent
     }
 
     /// <summary>
+    /// Create an instance of PageComponent with <see cref="PageComponent.PageComponentAuth0MyOrganizationSsoProviderManagement"/>.
+    /// </summary>
+    public PageComponent(PageComponent.PageComponentAuth0MyOrganizationSsoProviderManagement value)
+    {
+        Type = "page:component:auth0:my_organization:sso_provider_management";
+        Value = value.Value;
+    }
+
+    /// <summary>
     /// Create an instance of PageComponent with <see cref="PageComponent.PageComponentAuth0MyAccountPasskeyManagement"/>.
     /// </summary>
     public PageComponent(PageComponent.PageComponentAuth0MyAccountPasskeyManagement value)
@@ -179,6 +188,12 @@ public record PageComponent
     /// </summary>
     public bool IsPageComponentAuth0MyOrganizationDetailsEdit =>
         Type == "page:component:auth0:my_organization:details_edit";
+
+    /// <summary>
+    /// Returns true if <see cref="Type"/> is "page:component:auth0:my_organization:sso_provider_management"
+    /// </summary>
+    public bool IsPageComponentAuth0MyOrganizationSsoProviderManagement =>
+        Type == "page:component:auth0:my_organization:sso_provider_management";
 
     /// <summary>
     /// Returns true if <see cref="Type"/> is "page:component:auth0:my_account:passkey_management"
@@ -292,6 +307,17 @@ public record PageComponent
             );
 
     /// <summary>
+    /// Returns the value as a <see cref="Auth0.ManagementApi.PageComponentAuth0MyOrganizationSsoProviderManagement"/> if <see cref="Type"/> is 'page:component:auth0:my_organization:sso_provider_management', otherwise throws an exception.
+    /// </summary>
+    /// <exception cref="Exception">Thrown when <see cref="Type"/> is not 'page:component:auth0:my_organization:sso_provider_management'.</exception>
+    public Auth0.ManagementApi.PageComponentAuth0MyOrganizationSsoProviderManagement AsPageComponentAuth0MyOrganizationSsoProviderManagement() =>
+        IsPageComponentAuth0MyOrganizationSsoProviderManagement
+            ? (Auth0.ManagementApi.PageComponentAuth0MyOrganizationSsoProviderManagement)Value!
+            : throw new global::System.Exception(
+                "PageComponent.Type is not 'page:component:auth0:my_organization:sso_provider_management'"
+            );
+
+    /// <summary>
     /// Returns the value as a <see cref="Auth0.ManagementApi.PageComponentAuth0MyAccountPasskeyManagement"/> if <see cref="Type"/> is 'page:component:auth0:my_account:passkey_management', otherwise throws an exception.
     /// </summary>
     /// <exception cref="Exception">Thrown when <see cref="Type"/> is not 'page:component:auth0:my_account:passkey_management'.</exception>
@@ -345,6 +371,10 @@ public record PageComponent
             T
         > onPageComponentAuth0MyOrganizationDetailsEdit,
         Func<
+            Auth0.ManagementApi.PageComponentAuth0MyOrganizationSsoProviderManagement,
+            T
+        > onPageComponentAuth0MyOrganizationSsoProviderManagement,
+        Func<
             Auth0.ManagementApi.PageComponentAuth0MyAccountPasskeyManagement,
             T
         > onPageComponentAuth0MyAccountPasskeyManagement,
@@ -385,6 +415,10 @@ public record PageComponent
                 onPageComponentAuth0MyOrganizationDetailsEdit(
                     AsPageComponentAuth0MyOrganizationDetailsEdit()
                 ),
+            "page:component:auth0:my_organization:sso_provider_management" =>
+                onPageComponentAuth0MyOrganizationSsoProviderManagement(
+                    AsPageComponentAuth0MyOrganizationSsoProviderManagement()
+                ),
             "page:component:auth0:my_account:passkey_management" =>
                 onPageComponentAuth0MyAccountPasskeyManagement(
                     AsPageComponentAuth0MyAccountPasskeyManagement()
@@ -407,6 +441,7 @@ public record PageComponent
         global::System.Action<Auth0.ManagementApi.PageComponentAuth0MyOrganizationDomainTable> onPageComponentAuth0MyOrganizationDomainTable,
         global::System.Action<Auth0.ManagementApi.PageComponentAuth0MyOrganizationMemberManagement> onPageComponentAuth0MyOrganizationMemberManagement,
         global::System.Action<Auth0.ManagementApi.PageComponentAuth0MyOrganizationDetailsEdit> onPageComponentAuth0MyOrganizationDetailsEdit,
+        global::System.Action<Auth0.ManagementApi.PageComponentAuth0MyOrganizationSsoProviderManagement> onPageComponentAuth0MyOrganizationSsoProviderManagement,
         global::System.Action<Auth0.ManagementApi.PageComponentAuth0MyAccountPasskeyManagement> onPageComponentAuth0MyAccountPasskeyManagement,
         global::System.Action<Auth0.ManagementApi.PageComponentAuth0MyAccountMfaManagement> onPageComponentAuth0MyAccountMfaManagement,
         global::System.Action<string, object?> onUnknown_
@@ -445,6 +480,11 @@ public record PageComponent
             case "page:component:auth0:my_organization:details_edit":
                 onPageComponentAuth0MyOrganizationDetailsEdit(
                     AsPageComponentAuth0MyOrganizationDetailsEdit()
+                );
+                break;
+            case "page:component:auth0:my_organization:sso_provider_management":
+                onPageComponentAuth0MyOrganizationSsoProviderManagement(
+                    AsPageComponentAuth0MyOrganizationSsoProviderManagement()
                 );
                 break;
             case "page:component:auth0:my_account:passkey_management":
@@ -606,6 +646,23 @@ public record PageComponent
     }
 
     /// <summary>
+    /// Attempts to cast the value to a <see cref="Auth0.ManagementApi.PageComponentAuth0MyOrganizationSsoProviderManagement"/> and returns true if successful.
+    /// </summary>
+    public bool TryAsPageComponentAuth0MyOrganizationSsoProviderManagement(
+        out Auth0.ManagementApi.PageComponentAuth0MyOrganizationSsoProviderManagement? value
+    )
+    {
+        if (Type == "page:component:auth0:my_organization:sso_provider_management")
+        {
+            value = (Auth0.ManagementApi.PageComponentAuth0MyOrganizationSsoProviderManagement)
+                Value!;
+            return true;
+        }
+        value = null;
+        return false;
+    }
+
+    /// <summary>
     /// Attempts to cast the value to a <see cref="Auth0.ManagementApi.PageComponentAuth0MyAccountPasskeyManagement"/> and returns true if successful.
     /// </summary>
     public bool TryAsPageComponentAuth0MyAccountPasskeyManagement(
@@ -672,6 +729,10 @@ public record PageComponent
 
     public static implicit operator PageComponent(
         PageComponent.PageComponentAuth0MyOrganizationDetailsEdit value
+    ) => new(value);
+
+    public static implicit operator PageComponent(
+        PageComponent.PageComponentAuth0MyOrganizationSsoProviderManagement value
     ) => new(value);
 
     public static implicit operator PageComponent(
@@ -786,6 +847,13 @@ public record PageComponent
                         ?? throw new JsonException(
                             "Failed to deserialize Auth0.ManagementApi.PageComponentAuth0MyOrganizationDetailsEdit"
                         ),
+                "page:component:auth0:my_organization:sso_provider_management" =>
+                    jsonWithoutDiscriminator.Deserialize<Auth0.ManagementApi.PageComponentAuth0MyOrganizationSsoProviderManagement?>(
+                        options
+                    )
+                        ?? throw new JsonException(
+                            "Failed to deserialize Auth0.ManagementApi.PageComponentAuth0MyOrganizationSsoProviderManagement"
+                        ),
                 "page:component:auth0:my_account:passkey_management" =>
                     jsonWithoutDiscriminator.Deserialize<Auth0.ManagementApi.PageComponentAuth0MyAccountPasskeyManagement?>(
                         options
@@ -843,6 +911,8 @@ public record PageComponent
                     "page:component:auth0:my_organization:member_management" =>
                         JsonSerializer.SerializeToNode(value.Value, options),
                     "page:component:auth0:my_organization:details_edit" =>
+                        JsonSerializer.SerializeToNode(value.Value, options),
+                    "page:component:auth0:my_organization:sso_provider_management" =>
                         JsonSerializer.SerializeToNode(value.Value, options),
                     "page:component:auth0:my_account:passkey_management" =>
                         JsonSerializer.SerializeToNode(value.Value, options),
@@ -1067,6 +1137,28 @@ public record PageComponent
 
         public static implicit operator PageComponent.PageComponentAuth0MyOrganizationDetailsEdit(
             Auth0.ManagementApi.PageComponentAuth0MyOrganizationDetailsEdit value
+        ) => new(value);
+    }
+
+    /// <summary>
+    /// Discriminated union type for page:component:auth0:my_organization:sso_provider_management
+    /// </summary>
+    [Serializable]
+    public struct PageComponentAuth0MyOrganizationSsoProviderManagement
+    {
+        public PageComponentAuth0MyOrganizationSsoProviderManagement(
+            Auth0.ManagementApi.PageComponentAuth0MyOrganizationSsoProviderManagement value
+        )
+        {
+            Value = value;
+        }
+
+        internal Auth0.ManagementApi.PageComponentAuth0MyOrganizationSsoProviderManagement Value { get; set; }
+
+        public override string ToString() => Value.ToString() ?? "null";
+
+        public static implicit operator PageComponent.PageComponentAuth0MyOrganizationSsoProviderManagement(
+            Auth0.ManagementApi.PageComponentAuth0MyOrganizationSsoProviderManagement value
         ) => new(value);
     }
 

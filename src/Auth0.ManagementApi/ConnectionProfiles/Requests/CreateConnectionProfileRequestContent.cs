@@ -34,6 +34,10 @@ public record CreateConnectionProfileRequestContent
     public ConnectionProfileProvisioning? Provisioning { get; set; }
 
     [Optional]
+    [JsonPropertyName("domain_aliases_config")]
+    public ConnectionProfileDomainAliasesConfig? DomainAliasesConfig { get; set; }
+
+    [Optional]
     [JsonPropertyName("cross_app_access_resource_app")]
     public ConnectionProfileCrossAppAccessResourceApp? CrossAppAccessResourceApp { get; set; }
 

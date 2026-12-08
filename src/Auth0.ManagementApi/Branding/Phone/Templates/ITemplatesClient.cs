@@ -37,7 +37,7 @@ public partial interface ITemplatesClient
 
     WithRawResponseTask<ResetPhoneTemplateResponseContent> ResetAsync(
         string id,
-        object request,
+        ResetPhoneTemplateRequestContent request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     );

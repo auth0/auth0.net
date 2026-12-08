@@ -38,6 +38,18 @@ public readonly record struct EventStreamEventTypeEnum : IStringEnum
 
     public static readonly EventStreamEventTypeEnum GroupUpdated = new(Values.GroupUpdated);
 
+    public static readonly EventStreamEventTypeEnum OrganizationClientAdded = new(
+        Values.OrganizationClientAdded
+    );
+
+    public static readonly EventStreamEventTypeEnum OrganizationClientRemoved = new(
+        Values.OrganizationClientRemoved
+    );
+
+    public static readonly EventStreamEventTypeEnum OrganizationClientUpdated = new(
+        Values.OrganizationClientUpdated
+    );
+
     public static readonly EventStreamEventTypeEnum OrganizationConnectionAdded = new(
         Values.OrganizationConnectionAdded
     );
@@ -86,9 +98,19 @@ public readonly record struct EventStreamEventTypeEnum : IStringEnum
         Values.OrganizationUpdated
     );
 
+    public static readonly EventStreamEventTypeEnum RoleCreated = new(Values.RoleCreated);
+
+    public static readonly EventStreamEventTypeEnum RoleDeleted = new(Values.RoleDeleted);
+
+    public static readonly EventStreamEventTypeEnum RoleUpdated = new(Values.RoleUpdated);
+
     public static readonly EventStreamEventTypeEnum UserCreated = new(Values.UserCreated);
 
     public static readonly EventStreamEventTypeEnum UserDeleted = new(Values.UserDeleted);
+
+    public static readonly EventStreamEventTypeEnum UserRoleAssigned = new(Values.UserRoleAssigned);
+
+    public static readonly EventStreamEventTypeEnum UserRoleDeleted = new(Values.UserRoleDeleted);
 
     public static readonly EventStreamEventTypeEnum UserUpdated = new(Values.UserUpdated);
 
@@ -208,6 +230,12 @@ public readonly record struct EventStreamEventTypeEnum : IStringEnum
 
         public const string GroupUpdated = "group.updated";
 
+        public const string OrganizationClientAdded = "organization.client.added";
+
+        public const string OrganizationClientRemoved = "organization.client.removed";
+
+        public const string OrganizationClientUpdated = "organization.client.updated";
+
         public const string OrganizationConnectionAdded = "organization.connection.added";
 
         public const string OrganizationConnectionRemoved = "organization.connection.removed";
@@ -232,9 +260,19 @@ public readonly record struct EventStreamEventTypeEnum : IStringEnum
 
         public const string OrganizationUpdated = "organization.updated";
 
+        public const string RoleCreated = "role.created";
+
+        public const string RoleDeleted = "role.deleted";
+
+        public const string RoleUpdated = "role.updated";
+
         public const string UserCreated = "user.created";
 
         public const string UserDeleted = "user.deleted";
+
+        public const string UserRoleAssigned = "user.role.assigned";
+
+        public const string UserRoleDeleted = "user.role.deleted";
 
         public const string UserUpdated = "user.updated";
     }

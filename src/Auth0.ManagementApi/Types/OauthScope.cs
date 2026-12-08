@@ -1375,6 +1375,34 @@ public readonly record struct OauthScope : IStringEnum
     public static readonly OauthScope DeleteClientProfiles = new(Values.DeleteClientProfiles);
 
     /// <summary>
+    /// Create Workload Identity Issuers
+    /// </summary>
+    public static readonly OauthScope CreateWorkloadIdentityIssuers = new(
+        Values.CreateWorkloadIdentityIssuers
+    );
+
+    /// <summary>
+    /// Read Workload Identity Issuers
+    /// </summary>
+    public static readonly OauthScope ReadWorkloadIdentityIssuers = new(
+        Values.ReadWorkloadIdentityIssuers
+    );
+
+    /// <summary>
+    /// Update Workload Identity Issuers
+    /// </summary>
+    public static readonly OauthScope UpdateWorkloadIdentityIssuers = new(
+        Values.UpdateWorkloadIdentityIssuers
+    );
+
+    /// <summary>
+    /// Delete Workload Identity Issuers
+    /// </summary>
+    public static readonly OauthScope DeleteWorkloadIdentityIssuers = new(
+        Values.DeleteWorkloadIdentityIssuers
+    );
+
+    /// <summary>
     /// Create Organization Client Associations
     /// </summary>
     public static readonly OauthScope CreateOrganizationClients = new(
@@ -1398,6 +1426,27 @@ public readonly record struct OauthScope : IStringEnum
     /// </summary>
     public static readonly OauthScope DeleteOrganizationClients = new(
         Values.DeleteOrganizationClients
+    );
+
+    /// <summary>
+    /// Create Organization Templates
+    /// </summary>
+    public static readonly OauthScope CreateOrganizationTemplates = new(
+        Values.CreateOrganizationTemplates
+    );
+
+    /// <summary>
+    /// Read Organization Templates
+    /// </summary>
+    public static readonly OauthScope ReadOrganizationTemplates = new(
+        Values.ReadOrganizationTemplates
+    );
+
+    /// <summary>
+    /// Update Organization Templates
+    /// </summary>
+    public static readonly OauthScope UpdateOrganizationTemplates = new(
+        Values.UpdateOrganizationTemplates
     );
 
     /// <summary>
@@ -2782,6 +2831,26 @@ public readonly record struct OauthScope : IStringEnum
         public const string DeleteClientProfiles = "delete:client_profiles";
 
         /// <summary>
+        /// Create Workload Identity Issuers
+        /// </summary>
+        public const string CreateWorkloadIdentityIssuers = "create:workload_identity_issuers";
+
+        /// <summary>
+        /// Read Workload Identity Issuers
+        /// </summary>
+        public const string ReadWorkloadIdentityIssuers = "read:workload_identity_issuers";
+
+        /// <summary>
+        /// Update Workload Identity Issuers
+        /// </summary>
+        public const string UpdateWorkloadIdentityIssuers = "update:workload_identity_issuers";
+
+        /// <summary>
+        /// Delete Workload Identity Issuers
+        /// </summary>
+        public const string DeleteWorkloadIdentityIssuers = "delete:workload_identity_issuers";
+
+        /// <summary>
         /// Create Organization Client Associations
         /// </summary>
         public const string CreateOrganizationClients = "create:organization_clients";
@@ -2800,6 +2869,21 @@ public readonly record struct OauthScope : IStringEnum
         /// Delete Organization Client Associations
         /// </summary>
         public const string DeleteOrganizationClients = "delete:organization_clients";
+
+        /// <summary>
+        /// Create Organization Templates
+        /// </summary>
+        public const string CreateOrganizationTemplates = "create:organization_templates";
+
+        /// <summary>
+        /// Read Organization Templates
+        /// </summary>
+        public const string ReadOrganizationTemplates = "read:organization_templates";
+
+        /// <summary>
+        /// Update Organization Templates
+        /// </summary>
+        public const string UpdateOrganizationTemplates = "update:organization_templates";
 
         /// <summary>
         /// Create Universal Portals

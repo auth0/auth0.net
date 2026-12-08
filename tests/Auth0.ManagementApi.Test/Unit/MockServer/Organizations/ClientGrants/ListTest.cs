@@ -25,7 +25,9 @@ public class ListTest : BaseMockServerTest
                     "scope"
                   ],
                   "organization_usage": "deny",
-                  "allow_any_organization": true
+                  "allow_any_organization": true,
+                  "subject_type": "client",
+                  "allow_all_scopes": true
                 }
               ]
             }

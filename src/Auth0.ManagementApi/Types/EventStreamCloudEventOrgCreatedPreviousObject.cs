@@ -42,6 +42,13 @@ public record EventStreamCloudEventOrgCreatedPreviousObject : IJsonOnDeserialize
     [JsonPropertyName("branding")]
     public EventStreamCloudEventOrgCreatedPreviousObjectBranding? Branding { get; set; }
 
+    /// <summary>
+    /// Whether app entitlement is active for this organization.
+    /// </summary>
+    [Optional]
+    [JsonPropertyName("is_app_entitlement_active")]
+    public bool? IsAppEntitlementActive { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 

@@ -39,6 +39,18 @@ public record CreatePhoneTemplateResponseContent : IJsonOnDeserialized
     [JsonPropertyName("disabled")]
     public required bool Disabled { get; set; }
 
+    /// <summary>
+    /// The date and time the template was created, in ISO 8601 format. For a default template (one without an id), this is the time of the request.
+    /// </summary>
+    [JsonPropertyName("created_at")]
+    public required DateTime CreatedAt { get; set; }
+
+    /// <summary>
+    /// The date and time the template was last updated, in ISO 8601 format. For a default template (one without an id), this is the time of the request.
+    /// </summary>
+    [JsonPropertyName("updated_at")]
+    public required DateTime UpdatedAt { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 

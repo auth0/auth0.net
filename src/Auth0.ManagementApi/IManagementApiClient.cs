@@ -31,7 +31,9 @@ public partial interface IManagementApiClient
     public IJobsClient Jobs { get; }
     public ILogStreamsClient LogStreams { get; }
     public ILogsClient Logs { get; }
+    public IMetricStreamsClient MetricStreams { get; }
     public INetworkAclsClient NetworkAcls { get; }
+    public IOrganizationTemplatesClient OrganizationTemplates { get; }
     public IOrganizationsClient Organizations { get; }
     public IPortalsClient Portals { get; }
     public IPromptsClient Prompts { get; }
@@ -50,6 +52,7 @@ public partial interface IManagementApiClient
     public IUserAttributeProfilesClient UserAttributeProfiles { get; }
     public IUserBlocksClient UserBlocks { get; }
     public IUsersClient Users { get; }
+    public IWorkloadIdentityIssuersClient WorkloadIdentityIssuers { get; }
     public IAnomalyClient Anomaly { get; }
     public IAttackProtectionClient AttackProtection { get; }
     public IEmailsClient Emails { get; }

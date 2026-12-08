@@ -20,8 +20,9 @@ public record UpdateBrandingThemeResponseContent : IJsonOnDeserialized
     /// <summary>
     /// Display Name
     /// </summary>
+    [Optional]
     [JsonPropertyName("displayName")]
-    public required string DisplayName { get; set; }
+    public string? DisplayName { get; set; }
 
     [JsonPropertyName("fonts")]
     public required BrandingThemeFonts Fonts { get; set; }

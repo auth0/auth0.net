@@ -343,6 +343,15 @@ public class CreateTest : BaseMockServerTest
                       "id": "id"
                     }
                   ]
+                },
+                "workload_federation": {
+                  "issuer_id": "issuer_id",
+                  "rules": [
+                    {
+                      "claim": "claim",
+                      "pattern": "pattern"
+                    }
+                  ]
                 }
               },
               "require_pushed_authorization_requests": true,

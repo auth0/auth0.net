@@ -132,6 +132,39 @@ public record EventStreamSubscribeEventsResponseContent
     }
 
     /// <summary>
+    /// Create an instance of EventStreamSubscribeEventsResponseContent with <see cref="EventStreamSubscribeEventsResponseContent.OrganizationClientAdded"/>.
+    /// </summary>
+    public EventStreamSubscribeEventsResponseContent(
+        EventStreamSubscribeEventsResponseContent.OrganizationClientAdded value
+    )
+    {
+        Type = "organization.client.added";
+        Value = value.Value;
+    }
+
+    /// <summary>
+    /// Create an instance of EventStreamSubscribeEventsResponseContent with <see cref="EventStreamSubscribeEventsResponseContent.OrganizationClientRemoved"/>.
+    /// </summary>
+    public EventStreamSubscribeEventsResponseContent(
+        EventStreamSubscribeEventsResponseContent.OrganizationClientRemoved value
+    )
+    {
+        Type = "organization.client.removed";
+        Value = value.Value;
+    }
+
+    /// <summary>
+    /// Create an instance of EventStreamSubscribeEventsResponseContent with <see cref="EventStreamSubscribeEventsResponseContent.OrganizationClientUpdated"/>.
+    /// </summary>
+    public EventStreamSubscribeEventsResponseContent(
+        EventStreamSubscribeEventsResponseContent.OrganizationClientUpdated value
+    )
+    {
+        Type = "organization.client.updated";
+        Value = value.Value;
+    }
+
+    /// <summary>
     /// Create an instance of EventStreamSubscribeEventsResponseContent with <see cref="EventStreamSubscribeEventsResponseContent.OrganizationConnectionAdded"/>.
     /// </summary>
     public EventStreamSubscribeEventsResponseContent(
@@ -264,6 +297,39 @@ public record EventStreamSubscribeEventsResponseContent
     }
 
     /// <summary>
+    /// Create an instance of EventStreamSubscribeEventsResponseContent with <see cref="EventStreamSubscribeEventsResponseContent.RoleCreated"/>.
+    /// </summary>
+    public EventStreamSubscribeEventsResponseContent(
+        EventStreamSubscribeEventsResponseContent.RoleCreated value
+    )
+    {
+        Type = "role.created";
+        Value = value.Value;
+    }
+
+    /// <summary>
+    /// Create an instance of EventStreamSubscribeEventsResponseContent with <see cref="EventStreamSubscribeEventsResponseContent.RoleDeleted"/>.
+    /// </summary>
+    public EventStreamSubscribeEventsResponseContent(
+        EventStreamSubscribeEventsResponseContent.RoleDeleted value
+    )
+    {
+        Type = "role.deleted";
+        Value = value.Value;
+    }
+
+    /// <summary>
+    /// Create an instance of EventStreamSubscribeEventsResponseContent with <see cref="EventStreamSubscribeEventsResponseContent.RoleUpdated"/>.
+    /// </summary>
+    public EventStreamSubscribeEventsResponseContent(
+        EventStreamSubscribeEventsResponseContent.RoleUpdated value
+    )
+    {
+        Type = "role.updated";
+        Value = value.Value;
+    }
+
+    /// <summary>
     /// Create an instance of EventStreamSubscribeEventsResponseContent with <see cref="EventStreamSubscribeEventsResponseContent.UserCreated"/>.
     /// </summary>
     public EventStreamSubscribeEventsResponseContent(
@@ -282,6 +348,28 @@ public record EventStreamSubscribeEventsResponseContent
     )
     {
         Type = "user.deleted";
+        Value = value.Value;
+    }
+
+    /// <summary>
+    /// Create an instance of EventStreamSubscribeEventsResponseContent with <see cref="EventStreamSubscribeEventsResponseContent.UserRoleAssigned"/>.
+    /// </summary>
+    public EventStreamSubscribeEventsResponseContent(
+        EventStreamSubscribeEventsResponseContent.UserRoleAssigned value
+    )
+    {
+        Type = "user.role.assigned";
+        Value = value.Value;
+    }
+
+    /// <summary>
+    /// Create an instance of EventStreamSubscribeEventsResponseContent with <see cref="EventStreamSubscribeEventsResponseContent.UserRoleDeleted"/>.
+    /// </summary>
+    public EventStreamSubscribeEventsResponseContent(
+        EventStreamSubscribeEventsResponseContent.UserRoleDeleted value
+    )
+    {
+        Type = "user.role.deleted";
         Value = value.Value;
     }
 
@@ -380,6 +468,21 @@ public record EventStreamSubscribeEventsResponseContent
     public bool IsGroupUpdated => Type == "group.updated";
 
     /// <summary>
+    /// Returns true if <see cref="Type"/> is "organization.client.added"
+    /// </summary>
+    public bool IsOrganizationClientAdded => Type == "organization.client.added";
+
+    /// <summary>
+    /// Returns true if <see cref="Type"/> is "organization.client.removed"
+    /// </summary>
+    public bool IsOrganizationClientRemoved => Type == "organization.client.removed";
+
+    /// <summary>
+    /// Returns true if <see cref="Type"/> is "organization.client.updated"
+    /// </summary>
+    public bool IsOrganizationClientUpdated => Type == "organization.client.updated";
+
+    /// <summary>
     /// Returns true if <see cref="Type"/> is "organization.connection.added"
     /// </summary>
     public bool IsOrganizationConnectionAdded => Type == "organization.connection.added";
@@ -440,6 +543,21 @@ public record EventStreamSubscribeEventsResponseContent
     public bool IsOrganizationUpdated => Type == "organization.updated";
 
     /// <summary>
+    /// Returns true if <see cref="Type"/> is "role.created"
+    /// </summary>
+    public bool IsRoleCreated => Type == "role.created";
+
+    /// <summary>
+    /// Returns true if <see cref="Type"/> is "role.deleted"
+    /// </summary>
+    public bool IsRoleDeleted => Type == "role.deleted";
+
+    /// <summary>
+    /// Returns true if <see cref="Type"/> is "role.updated"
+    /// </summary>
+    public bool IsRoleUpdated => Type == "role.updated";
+
+    /// <summary>
     /// Returns true if <see cref="Type"/> is "user.created"
     /// </summary>
     public bool IsUserCreated => Type == "user.created";
@@ -448,6 +566,16 @@ public record EventStreamSubscribeEventsResponseContent
     /// Returns true if <see cref="Type"/> is "user.deleted"
     /// </summary>
     public bool IsUserDeleted => Type == "user.deleted";
+
+    /// <summary>
+    /// Returns true if <see cref="Type"/> is "user.role.assigned"
+    /// </summary>
+    public bool IsUserRoleAssigned => Type == "user.role.assigned";
+
+    /// <summary>
+    /// Returns true if <see cref="Type"/> is "user.role.deleted"
+    /// </summary>
+    public bool IsUserRoleDeleted => Type == "user.role.deleted";
 
     /// <summary>
     /// Returns true if <see cref="Type"/> is "user.updated"
@@ -572,6 +700,39 @@ public record EventStreamSubscribeEventsResponseContent
             ? (Auth0.ManagementApi.EventStreamCloudEventGroupUpdated)Value!
             : throw new global::System.Exception(
                 "EventStreamSubscribeEventsResponseContent.Type is not 'group.updated'"
+            );
+
+    /// <summary>
+    /// Returns the value as a <see cref="Auth0.ManagementApi.EventStreamCloudEventOrgClientAdded"/> if <see cref="Type"/> is 'organization.client.added', otherwise throws an exception.
+    /// </summary>
+    /// <exception cref="Exception">Thrown when <see cref="Type"/> is not 'organization.client.added'.</exception>
+    public Auth0.ManagementApi.EventStreamCloudEventOrgClientAdded AsOrganizationClientAdded() =>
+        IsOrganizationClientAdded
+            ? (Auth0.ManagementApi.EventStreamCloudEventOrgClientAdded)Value!
+            : throw new global::System.Exception(
+                "EventStreamSubscribeEventsResponseContent.Type is not 'organization.client.added'"
+            );
+
+    /// <summary>
+    /// Returns the value as a <see cref="Auth0.ManagementApi.EventStreamCloudEventOrgClientRemoved"/> if <see cref="Type"/> is 'organization.client.removed', otherwise throws an exception.
+    /// </summary>
+    /// <exception cref="Exception">Thrown when <see cref="Type"/> is not 'organization.client.removed'.</exception>
+    public Auth0.ManagementApi.EventStreamCloudEventOrgClientRemoved AsOrganizationClientRemoved() =>
+        IsOrganizationClientRemoved
+            ? (Auth0.ManagementApi.EventStreamCloudEventOrgClientRemoved)Value!
+            : throw new global::System.Exception(
+                "EventStreamSubscribeEventsResponseContent.Type is not 'organization.client.removed'"
+            );
+
+    /// <summary>
+    /// Returns the value as a <see cref="Auth0.ManagementApi.EventStreamCloudEventOrgClientUpdated"/> if <see cref="Type"/> is 'organization.client.updated', otherwise throws an exception.
+    /// </summary>
+    /// <exception cref="Exception">Thrown when <see cref="Type"/> is not 'organization.client.updated'.</exception>
+    public Auth0.ManagementApi.EventStreamCloudEventOrgClientUpdated AsOrganizationClientUpdated() =>
+        IsOrganizationClientUpdated
+            ? (Auth0.ManagementApi.EventStreamCloudEventOrgClientUpdated)Value!
+            : throw new global::System.Exception(
+                "EventStreamSubscribeEventsResponseContent.Type is not 'organization.client.updated'"
             );
 
     /// <summary>
@@ -707,6 +868,39 @@ public record EventStreamSubscribeEventsResponseContent
             );
 
     /// <summary>
+    /// Returns the value as a <see cref="Auth0.ManagementApi.EventStreamCloudEventRoleCreated"/> if <see cref="Type"/> is 'role.created', otherwise throws an exception.
+    /// </summary>
+    /// <exception cref="Exception">Thrown when <see cref="Type"/> is not 'role.created'.</exception>
+    public Auth0.ManagementApi.EventStreamCloudEventRoleCreated AsRoleCreated() =>
+        IsRoleCreated
+            ? (Auth0.ManagementApi.EventStreamCloudEventRoleCreated)Value!
+            : throw new global::System.Exception(
+                "EventStreamSubscribeEventsResponseContent.Type is not 'role.created'"
+            );
+
+    /// <summary>
+    /// Returns the value as a <see cref="Auth0.ManagementApi.EventStreamCloudEventRoleDeleted"/> if <see cref="Type"/> is 'role.deleted', otherwise throws an exception.
+    /// </summary>
+    /// <exception cref="Exception">Thrown when <see cref="Type"/> is not 'role.deleted'.</exception>
+    public Auth0.ManagementApi.EventStreamCloudEventRoleDeleted AsRoleDeleted() =>
+        IsRoleDeleted
+            ? (Auth0.ManagementApi.EventStreamCloudEventRoleDeleted)Value!
+            : throw new global::System.Exception(
+                "EventStreamSubscribeEventsResponseContent.Type is not 'role.deleted'"
+            );
+
+    /// <summary>
+    /// Returns the value as a <see cref="Auth0.ManagementApi.EventStreamCloudEventRoleUpdated"/> if <see cref="Type"/> is 'role.updated', otherwise throws an exception.
+    /// </summary>
+    /// <exception cref="Exception">Thrown when <see cref="Type"/> is not 'role.updated'.</exception>
+    public Auth0.ManagementApi.EventStreamCloudEventRoleUpdated AsRoleUpdated() =>
+        IsRoleUpdated
+            ? (Auth0.ManagementApi.EventStreamCloudEventRoleUpdated)Value!
+            : throw new global::System.Exception(
+                "EventStreamSubscribeEventsResponseContent.Type is not 'role.updated'"
+            );
+
+    /// <summary>
     /// Returns the value as a <see cref="Auth0.ManagementApi.EventStreamCloudEventUserCreated"/> if <see cref="Type"/> is 'user.created', otherwise throws an exception.
     /// </summary>
     /// <exception cref="Exception">Thrown when <see cref="Type"/> is not 'user.created'.</exception>
@@ -726,6 +920,28 @@ public record EventStreamSubscribeEventsResponseContent
             ? (Auth0.ManagementApi.EventStreamCloudEventUserDeleted)Value!
             : throw new global::System.Exception(
                 "EventStreamSubscribeEventsResponseContent.Type is not 'user.deleted'"
+            );
+
+    /// <summary>
+    /// Returns the value as a <see cref="Auth0.ManagementApi.EventStreamCloudEventUserRoleAssigned"/> if <see cref="Type"/> is 'user.role.assigned', otherwise throws an exception.
+    /// </summary>
+    /// <exception cref="Exception">Thrown when <see cref="Type"/> is not 'user.role.assigned'.</exception>
+    public Auth0.ManagementApi.EventStreamCloudEventUserRoleAssigned AsUserRoleAssigned() =>
+        IsUserRoleAssigned
+            ? (Auth0.ManagementApi.EventStreamCloudEventUserRoleAssigned)Value!
+            : throw new global::System.Exception(
+                "EventStreamSubscribeEventsResponseContent.Type is not 'user.role.assigned'"
+            );
+
+    /// <summary>
+    /// Returns the value as a <see cref="Auth0.ManagementApi.EventStreamCloudEventUserRoleDeleted"/> if <see cref="Type"/> is 'user.role.deleted', otherwise throws an exception.
+    /// </summary>
+    /// <exception cref="Exception">Thrown when <see cref="Type"/> is not 'user.role.deleted'.</exception>
+    public Auth0.ManagementApi.EventStreamCloudEventUserRoleDeleted AsUserRoleDeleted() =>
+        IsUserRoleDeleted
+            ? (Auth0.ManagementApi.EventStreamCloudEventUserRoleDeleted)Value!
+            : throw new global::System.Exception(
+                "EventStreamSubscribeEventsResponseContent.Type is not 'user.role.deleted'"
             );
 
     /// <summary>
@@ -772,6 +988,15 @@ public record EventStreamSubscribeEventsResponseContent
         Func<Auth0.ManagementApi.EventStreamCloudEventGroupRoleAssigned, T> onGroupRoleAssigned,
         Func<Auth0.ManagementApi.EventStreamCloudEventGroupRoleDeleted, T> onGroupRoleDeleted,
         Func<Auth0.ManagementApi.EventStreamCloudEventGroupUpdated, T> onGroupUpdated,
+        Func<Auth0.ManagementApi.EventStreamCloudEventOrgClientAdded, T> onOrganizationClientAdded,
+        Func<
+            Auth0.ManagementApi.EventStreamCloudEventOrgClientRemoved,
+            T
+        > onOrganizationClientRemoved,
+        Func<
+            Auth0.ManagementApi.EventStreamCloudEventOrgClientUpdated,
+            T
+        > onOrganizationClientUpdated,
         Func<
             Auth0.ManagementApi.EventStreamCloudEventOrgConnectionAdded,
             T
@@ -808,8 +1033,13 @@ public record EventStreamSubscribeEventsResponseContent
             T
         > onOrganizationMemberRoleDeleted,
         Func<Auth0.ManagementApi.EventStreamCloudEventOrgUpdated, T> onOrganizationUpdated,
+        Func<Auth0.ManagementApi.EventStreamCloudEventRoleCreated, T> onRoleCreated,
+        Func<Auth0.ManagementApi.EventStreamCloudEventRoleDeleted, T> onRoleDeleted,
+        Func<Auth0.ManagementApi.EventStreamCloudEventRoleUpdated, T> onRoleUpdated,
         Func<Auth0.ManagementApi.EventStreamCloudEventUserCreated, T> onUserCreated,
         Func<Auth0.ManagementApi.EventStreamCloudEventUserDeleted, T> onUserDeleted,
+        Func<Auth0.ManagementApi.EventStreamCloudEventUserRoleAssigned, T> onUserRoleAssigned,
+        Func<Auth0.ManagementApi.EventStreamCloudEventUserRoleDeleted, T> onUserRoleDeleted,
         Func<Auth0.ManagementApi.EventStreamCloudEventUserUpdated, T> onUserUpdated,
         Func<Auth0.ManagementApi.EventStreamCloudEventErrorMessage, T> onError,
         Func<Auth0.ManagementApi.EventStreamCloudEventOffsetOnlyMessage, T> onOffsetOnly,
@@ -828,6 +1058,13 @@ public record EventStreamSubscribeEventsResponseContent
             "group.role.assigned" => onGroupRoleAssigned(AsGroupRoleAssigned()),
             "group.role.deleted" => onGroupRoleDeleted(AsGroupRoleDeleted()),
             "group.updated" => onGroupUpdated(AsGroupUpdated()),
+            "organization.client.added" => onOrganizationClientAdded(AsOrganizationClientAdded()),
+            "organization.client.removed" => onOrganizationClientRemoved(
+                AsOrganizationClientRemoved()
+            ),
+            "organization.client.updated" => onOrganizationClientUpdated(
+                AsOrganizationClientUpdated()
+            ),
             "organization.connection.added" => onOrganizationConnectionAdded(
                 AsOrganizationConnectionAdded()
             ),
@@ -856,8 +1093,13 @@ public record EventStreamSubscribeEventsResponseContent
                 AsOrganizationMemberRoleDeleted()
             ),
             "organization.updated" => onOrganizationUpdated(AsOrganizationUpdated()),
+            "role.created" => onRoleCreated(AsRoleCreated()),
+            "role.deleted" => onRoleDeleted(AsRoleDeleted()),
+            "role.updated" => onRoleUpdated(AsRoleUpdated()),
             "user.created" => onUserCreated(AsUserCreated()),
             "user.deleted" => onUserDeleted(AsUserDeleted()),
+            "user.role.assigned" => onUserRoleAssigned(AsUserRoleAssigned()),
+            "user.role.deleted" => onUserRoleDeleted(AsUserRoleDeleted()),
             "user.updated" => onUserUpdated(AsUserUpdated()),
             "error" => onError(AsError()),
             "offset-only" => onOffsetOnly(AsOffsetOnly()),
@@ -876,6 +1118,9 @@ public record EventStreamSubscribeEventsResponseContent
         global::System.Action<Auth0.ManagementApi.EventStreamCloudEventGroupRoleAssigned> onGroupRoleAssigned,
         global::System.Action<Auth0.ManagementApi.EventStreamCloudEventGroupRoleDeleted> onGroupRoleDeleted,
         global::System.Action<Auth0.ManagementApi.EventStreamCloudEventGroupUpdated> onGroupUpdated,
+        global::System.Action<Auth0.ManagementApi.EventStreamCloudEventOrgClientAdded> onOrganizationClientAdded,
+        global::System.Action<Auth0.ManagementApi.EventStreamCloudEventOrgClientRemoved> onOrganizationClientRemoved,
+        global::System.Action<Auth0.ManagementApi.EventStreamCloudEventOrgClientUpdated> onOrganizationClientUpdated,
         global::System.Action<Auth0.ManagementApi.EventStreamCloudEventOrgConnectionAdded> onOrganizationConnectionAdded,
         global::System.Action<Auth0.ManagementApi.EventStreamCloudEventOrgConnectionRemoved> onOrganizationConnectionRemoved,
         global::System.Action<Auth0.ManagementApi.EventStreamCloudEventOrgConnectionUpdated> onOrganizationConnectionUpdated,
@@ -888,8 +1133,13 @@ public record EventStreamSubscribeEventsResponseContent
         global::System.Action<Auth0.ManagementApi.EventStreamCloudEventOrgMemberRoleAssigned> onOrganizationMemberRoleAssigned,
         global::System.Action<Auth0.ManagementApi.EventStreamCloudEventOrgMemberRoleDeleted> onOrganizationMemberRoleDeleted,
         global::System.Action<Auth0.ManagementApi.EventStreamCloudEventOrgUpdated> onOrganizationUpdated,
+        global::System.Action<Auth0.ManagementApi.EventStreamCloudEventRoleCreated> onRoleCreated,
+        global::System.Action<Auth0.ManagementApi.EventStreamCloudEventRoleDeleted> onRoleDeleted,
+        global::System.Action<Auth0.ManagementApi.EventStreamCloudEventRoleUpdated> onRoleUpdated,
         global::System.Action<Auth0.ManagementApi.EventStreamCloudEventUserCreated> onUserCreated,
         global::System.Action<Auth0.ManagementApi.EventStreamCloudEventUserDeleted> onUserDeleted,
+        global::System.Action<Auth0.ManagementApi.EventStreamCloudEventUserRoleAssigned> onUserRoleAssigned,
+        global::System.Action<Auth0.ManagementApi.EventStreamCloudEventUserRoleDeleted> onUserRoleDeleted,
         global::System.Action<Auth0.ManagementApi.EventStreamCloudEventUserUpdated> onUserUpdated,
         global::System.Action<Auth0.ManagementApi.EventStreamCloudEventErrorMessage> onError,
         global::System.Action<Auth0.ManagementApi.EventStreamCloudEventOffsetOnlyMessage> onOffsetOnly,
@@ -928,6 +1178,15 @@ public record EventStreamSubscribeEventsResponseContent
             case "group.updated":
                 onGroupUpdated(AsGroupUpdated());
                 break;
+            case "organization.client.added":
+                onOrganizationClientAdded(AsOrganizationClientAdded());
+                break;
+            case "organization.client.removed":
+                onOrganizationClientRemoved(AsOrganizationClientRemoved());
+                break;
+            case "organization.client.updated":
+                onOrganizationClientUpdated(AsOrganizationClientUpdated());
+                break;
             case "organization.connection.added":
                 onOrganizationConnectionAdded(AsOrganizationConnectionAdded());
                 break;
@@ -964,11 +1223,26 @@ public record EventStreamSubscribeEventsResponseContent
             case "organization.updated":
                 onOrganizationUpdated(AsOrganizationUpdated());
                 break;
+            case "role.created":
+                onRoleCreated(AsRoleCreated());
+                break;
+            case "role.deleted":
+                onRoleDeleted(AsRoleDeleted());
+                break;
+            case "role.updated":
+                onRoleUpdated(AsRoleUpdated());
+                break;
             case "user.created":
                 onUserCreated(AsUserCreated());
                 break;
             case "user.deleted":
                 onUserDeleted(AsUserDeleted());
+                break;
+            case "user.role.assigned":
+                onUserRoleAssigned(AsUserRoleAssigned());
+                break;
+            case "user.role.deleted":
+                onUserRoleDeleted(AsUserRoleDeleted());
                 break;
             case "user.updated":
                 onUserUpdated(AsUserUpdated());
@@ -1133,6 +1407,54 @@ public record EventStreamSubscribeEventsResponseContent
         if (Type == "group.updated")
         {
             value = (Auth0.ManagementApi.EventStreamCloudEventGroupUpdated)Value!;
+            return true;
+        }
+        value = null;
+        return false;
+    }
+
+    /// <summary>
+    /// Attempts to cast the value to a <see cref="Auth0.ManagementApi.EventStreamCloudEventOrgClientAdded"/> and returns true if successful.
+    /// </summary>
+    public bool TryAsOrganizationClientAdded(
+        out Auth0.ManagementApi.EventStreamCloudEventOrgClientAdded? value
+    )
+    {
+        if (Type == "organization.client.added")
+        {
+            value = (Auth0.ManagementApi.EventStreamCloudEventOrgClientAdded)Value!;
+            return true;
+        }
+        value = null;
+        return false;
+    }
+
+    /// <summary>
+    /// Attempts to cast the value to a <see cref="Auth0.ManagementApi.EventStreamCloudEventOrgClientRemoved"/> and returns true if successful.
+    /// </summary>
+    public bool TryAsOrganizationClientRemoved(
+        out Auth0.ManagementApi.EventStreamCloudEventOrgClientRemoved? value
+    )
+    {
+        if (Type == "organization.client.removed")
+        {
+            value = (Auth0.ManagementApi.EventStreamCloudEventOrgClientRemoved)Value!;
+            return true;
+        }
+        value = null;
+        return false;
+    }
+
+    /// <summary>
+    /// Attempts to cast the value to a <see cref="Auth0.ManagementApi.EventStreamCloudEventOrgClientUpdated"/> and returns true if successful.
+    /// </summary>
+    public bool TryAsOrganizationClientUpdated(
+        out Auth0.ManagementApi.EventStreamCloudEventOrgClientUpdated? value
+    )
+    {
+        if (Type == "organization.client.updated")
+        {
+            value = (Auth0.ManagementApi.EventStreamCloudEventOrgClientUpdated)Value!;
             return true;
         }
         value = null;
@@ -1332,6 +1654,48 @@ public record EventStreamSubscribeEventsResponseContent
     }
 
     /// <summary>
+    /// Attempts to cast the value to a <see cref="Auth0.ManagementApi.EventStreamCloudEventRoleCreated"/> and returns true if successful.
+    /// </summary>
+    public bool TryAsRoleCreated(out Auth0.ManagementApi.EventStreamCloudEventRoleCreated? value)
+    {
+        if (Type == "role.created")
+        {
+            value = (Auth0.ManagementApi.EventStreamCloudEventRoleCreated)Value!;
+            return true;
+        }
+        value = null;
+        return false;
+    }
+
+    /// <summary>
+    /// Attempts to cast the value to a <see cref="Auth0.ManagementApi.EventStreamCloudEventRoleDeleted"/> and returns true if successful.
+    /// </summary>
+    public bool TryAsRoleDeleted(out Auth0.ManagementApi.EventStreamCloudEventRoleDeleted? value)
+    {
+        if (Type == "role.deleted")
+        {
+            value = (Auth0.ManagementApi.EventStreamCloudEventRoleDeleted)Value!;
+            return true;
+        }
+        value = null;
+        return false;
+    }
+
+    /// <summary>
+    /// Attempts to cast the value to a <see cref="Auth0.ManagementApi.EventStreamCloudEventRoleUpdated"/> and returns true if successful.
+    /// </summary>
+    public bool TryAsRoleUpdated(out Auth0.ManagementApi.EventStreamCloudEventRoleUpdated? value)
+    {
+        if (Type == "role.updated")
+        {
+            value = (Auth0.ManagementApi.EventStreamCloudEventRoleUpdated)Value!;
+            return true;
+        }
+        value = null;
+        return false;
+    }
+
+    /// <summary>
     /// Attempts to cast the value to a <see cref="Auth0.ManagementApi.EventStreamCloudEventUserCreated"/> and returns true if successful.
     /// </summary>
     public bool TryAsUserCreated(out Auth0.ManagementApi.EventStreamCloudEventUserCreated? value)
@@ -1353,6 +1717,38 @@ public record EventStreamSubscribeEventsResponseContent
         if (Type == "user.deleted")
         {
             value = (Auth0.ManagementApi.EventStreamCloudEventUserDeleted)Value!;
+            return true;
+        }
+        value = null;
+        return false;
+    }
+
+    /// <summary>
+    /// Attempts to cast the value to a <see cref="Auth0.ManagementApi.EventStreamCloudEventUserRoleAssigned"/> and returns true if successful.
+    /// </summary>
+    public bool TryAsUserRoleAssigned(
+        out Auth0.ManagementApi.EventStreamCloudEventUserRoleAssigned? value
+    )
+    {
+        if (Type == "user.role.assigned")
+        {
+            value = (Auth0.ManagementApi.EventStreamCloudEventUserRoleAssigned)Value!;
+            return true;
+        }
+        value = null;
+        return false;
+    }
+
+    /// <summary>
+    /// Attempts to cast the value to a <see cref="Auth0.ManagementApi.EventStreamCloudEventUserRoleDeleted"/> and returns true if successful.
+    /// </summary>
+    public bool TryAsUserRoleDeleted(
+        out Auth0.ManagementApi.EventStreamCloudEventUserRoleDeleted? value
+    )
+    {
+        if (Type == "user.role.deleted")
+        {
+            value = (Auth0.ManagementApi.EventStreamCloudEventUserRoleDeleted)Value!;
             return true;
         }
         value = null;
@@ -1446,6 +1842,18 @@ public record EventStreamSubscribeEventsResponseContent
     ) => new(value);
 
     public static implicit operator EventStreamSubscribeEventsResponseContent(
+        EventStreamSubscribeEventsResponseContent.OrganizationClientAdded value
+    ) => new(value);
+
+    public static implicit operator EventStreamSubscribeEventsResponseContent(
+        EventStreamSubscribeEventsResponseContent.OrganizationClientRemoved value
+    ) => new(value);
+
+    public static implicit operator EventStreamSubscribeEventsResponseContent(
+        EventStreamSubscribeEventsResponseContent.OrganizationClientUpdated value
+    ) => new(value);
+
+    public static implicit operator EventStreamSubscribeEventsResponseContent(
         EventStreamSubscribeEventsResponseContent.OrganizationConnectionAdded value
     ) => new(value);
 
@@ -1494,11 +1902,31 @@ public record EventStreamSubscribeEventsResponseContent
     ) => new(value);
 
     public static implicit operator EventStreamSubscribeEventsResponseContent(
+        EventStreamSubscribeEventsResponseContent.RoleCreated value
+    ) => new(value);
+
+    public static implicit operator EventStreamSubscribeEventsResponseContent(
+        EventStreamSubscribeEventsResponseContent.RoleDeleted value
+    ) => new(value);
+
+    public static implicit operator EventStreamSubscribeEventsResponseContent(
+        EventStreamSubscribeEventsResponseContent.RoleUpdated value
+    ) => new(value);
+
+    public static implicit operator EventStreamSubscribeEventsResponseContent(
         EventStreamSubscribeEventsResponseContent.UserCreated value
     ) => new(value);
 
     public static implicit operator EventStreamSubscribeEventsResponseContent(
         EventStreamSubscribeEventsResponseContent.UserDeleted value
+    ) => new(value);
+
+    public static implicit operator EventStreamSubscribeEventsResponseContent(
+        EventStreamSubscribeEventsResponseContent.UserRoleAssigned value
+    ) => new(value);
+
+    public static implicit operator EventStreamSubscribeEventsResponseContent(
+        EventStreamSubscribeEventsResponseContent.UserRoleDeleted value
     ) => new(value);
 
     public static implicit operator EventStreamSubscribeEventsResponseContent(
@@ -1624,6 +2052,27 @@ public record EventStreamSubscribeEventsResponseContent
                         ?? throw new JsonException(
                             "Failed to deserialize Auth0.ManagementApi.EventStreamCloudEventGroupUpdated"
                         ),
+                "organization.client.added" =>
+                    jsonWithoutDiscriminator.Deserialize<Auth0.ManagementApi.EventStreamCloudEventOrgClientAdded?>(
+                        options
+                    )
+                        ?? throw new JsonException(
+                            "Failed to deserialize Auth0.ManagementApi.EventStreamCloudEventOrgClientAdded"
+                        ),
+                "organization.client.removed" =>
+                    jsonWithoutDiscriminator.Deserialize<Auth0.ManagementApi.EventStreamCloudEventOrgClientRemoved?>(
+                        options
+                    )
+                        ?? throw new JsonException(
+                            "Failed to deserialize Auth0.ManagementApi.EventStreamCloudEventOrgClientRemoved"
+                        ),
+                "organization.client.updated" =>
+                    jsonWithoutDiscriminator.Deserialize<Auth0.ManagementApi.EventStreamCloudEventOrgClientUpdated?>(
+                        options
+                    )
+                        ?? throw new JsonException(
+                            "Failed to deserialize Auth0.ManagementApi.EventStreamCloudEventOrgClientUpdated"
+                        ),
                 "organization.connection.added" =>
                     jsonWithoutDiscriminator.Deserialize<Auth0.ManagementApi.EventStreamCloudEventOrgConnectionAdded?>(
                         options
@@ -1708,6 +2157,27 @@ public record EventStreamSubscribeEventsResponseContent
                         ?? throw new JsonException(
                             "Failed to deserialize Auth0.ManagementApi.EventStreamCloudEventOrgUpdated"
                         ),
+                "role.created" =>
+                    jsonWithoutDiscriminator.Deserialize<Auth0.ManagementApi.EventStreamCloudEventRoleCreated?>(
+                        options
+                    )
+                        ?? throw new JsonException(
+                            "Failed to deserialize Auth0.ManagementApi.EventStreamCloudEventRoleCreated"
+                        ),
+                "role.deleted" =>
+                    jsonWithoutDiscriminator.Deserialize<Auth0.ManagementApi.EventStreamCloudEventRoleDeleted?>(
+                        options
+                    )
+                        ?? throw new JsonException(
+                            "Failed to deserialize Auth0.ManagementApi.EventStreamCloudEventRoleDeleted"
+                        ),
+                "role.updated" =>
+                    jsonWithoutDiscriminator.Deserialize<Auth0.ManagementApi.EventStreamCloudEventRoleUpdated?>(
+                        options
+                    )
+                        ?? throw new JsonException(
+                            "Failed to deserialize Auth0.ManagementApi.EventStreamCloudEventRoleUpdated"
+                        ),
                 "user.created" =>
                     jsonWithoutDiscriminator.Deserialize<Auth0.ManagementApi.EventStreamCloudEventUserCreated?>(
                         options
@@ -1721,6 +2191,20 @@ public record EventStreamSubscribeEventsResponseContent
                     )
                         ?? throw new JsonException(
                             "Failed to deserialize Auth0.ManagementApi.EventStreamCloudEventUserDeleted"
+                        ),
+                "user.role.assigned" =>
+                    jsonWithoutDiscriminator.Deserialize<Auth0.ManagementApi.EventStreamCloudEventUserRoleAssigned?>(
+                        options
+                    )
+                        ?? throw new JsonException(
+                            "Failed to deserialize Auth0.ManagementApi.EventStreamCloudEventUserRoleAssigned"
+                        ),
+                "user.role.deleted" =>
+                    jsonWithoutDiscriminator.Deserialize<Auth0.ManagementApi.EventStreamCloudEventUserRoleDeleted?>(
+                        options
+                    )
+                        ?? throw new JsonException(
+                            "Failed to deserialize Auth0.ManagementApi.EventStreamCloudEventUserRoleDeleted"
                         ),
                 "user.updated" =>
                     jsonWithoutDiscriminator.Deserialize<Auth0.ManagementApi.EventStreamCloudEventUserUpdated?>(
@@ -1767,6 +2251,18 @@ public record EventStreamSubscribeEventsResponseContent
                     "group.role.assigned" => JsonSerializer.SerializeToNode(value.Value, options),
                     "group.role.deleted" => JsonSerializer.SerializeToNode(value.Value, options),
                     "group.updated" => JsonSerializer.SerializeToNode(value.Value, options),
+                    "organization.client.added" => JsonSerializer.SerializeToNode(
+                        value.Value,
+                        options
+                    ),
+                    "organization.client.removed" => JsonSerializer.SerializeToNode(
+                        value.Value,
+                        options
+                    ),
+                    "organization.client.updated" => JsonSerializer.SerializeToNode(
+                        value.Value,
+                        options
+                    ),
                     "organization.connection.added" => JsonSerializer.SerializeToNode(
                         value.Value,
                         options
@@ -1806,8 +2302,13 @@ public record EventStreamSubscribeEventsResponseContent
                         options
                     ),
                     "organization.updated" => JsonSerializer.SerializeToNode(value.Value, options),
+                    "role.created" => JsonSerializer.SerializeToNode(value.Value, options),
+                    "role.deleted" => JsonSerializer.SerializeToNode(value.Value, options),
+                    "role.updated" => JsonSerializer.SerializeToNode(value.Value, options),
                     "user.created" => JsonSerializer.SerializeToNode(value.Value, options),
                     "user.deleted" => JsonSerializer.SerializeToNode(value.Value, options),
+                    "user.role.assigned" => JsonSerializer.SerializeToNode(value.Value, options),
+                    "user.role.deleted" => JsonSerializer.SerializeToNode(value.Value, options),
                     "user.updated" => JsonSerializer.SerializeToNode(value.Value, options),
                     "error" => JsonSerializer.SerializeToNode(value.Value, options),
                     "offset-only" => JsonSerializer.SerializeToNode(value.Value, options),
@@ -2036,6 +2537,72 @@ public record EventStreamSubscribeEventsResponseContent
 
         public static implicit operator EventStreamSubscribeEventsResponseContent.GroupUpdated(
             Auth0.ManagementApi.EventStreamCloudEventGroupUpdated value
+        ) => new(value);
+    }
+
+    /// <summary>
+    /// Discriminated union type for organization.client.added
+    /// </summary>
+    [Serializable]
+    public struct OrganizationClientAdded
+    {
+        public OrganizationClientAdded(
+            Auth0.ManagementApi.EventStreamCloudEventOrgClientAdded value
+        )
+        {
+            Value = value;
+        }
+
+        internal Auth0.ManagementApi.EventStreamCloudEventOrgClientAdded Value { get; set; }
+
+        public override string ToString() => Value.ToString() ?? "null";
+
+        public static implicit operator EventStreamSubscribeEventsResponseContent.OrganizationClientAdded(
+            Auth0.ManagementApi.EventStreamCloudEventOrgClientAdded value
+        ) => new(value);
+    }
+
+    /// <summary>
+    /// Discriminated union type for organization.client.removed
+    /// </summary>
+    [Serializable]
+    public struct OrganizationClientRemoved
+    {
+        public OrganizationClientRemoved(
+            Auth0.ManagementApi.EventStreamCloudEventOrgClientRemoved value
+        )
+        {
+            Value = value;
+        }
+
+        internal Auth0.ManagementApi.EventStreamCloudEventOrgClientRemoved Value { get; set; }
+
+        public override string ToString() => Value.ToString() ?? "null";
+
+        public static implicit operator EventStreamSubscribeEventsResponseContent.OrganizationClientRemoved(
+            Auth0.ManagementApi.EventStreamCloudEventOrgClientRemoved value
+        ) => new(value);
+    }
+
+    /// <summary>
+    /// Discriminated union type for organization.client.updated
+    /// </summary>
+    [Serializable]
+    public struct OrganizationClientUpdated
+    {
+        public OrganizationClientUpdated(
+            Auth0.ManagementApi.EventStreamCloudEventOrgClientUpdated value
+        )
+        {
+            Value = value;
+        }
+
+        internal Auth0.ManagementApi.EventStreamCloudEventOrgClientUpdated Value { get; set; }
+
+        public override string ToString() => Value.ToString() ?? "null";
+
+        public static implicit operator EventStreamSubscribeEventsResponseContent.OrganizationClientUpdated(
+            Auth0.ManagementApi.EventStreamCloudEventOrgClientUpdated value
         ) => new(value);
     }
 
@@ -2298,6 +2865,66 @@ public record EventStreamSubscribeEventsResponseContent
     }
 
     /// <summary>
+    /// Discriminated union type for role.created
+    /// </summary>
+    [Serializable]
+    public struct RoleCreated
+    {
+        public RoleCreated(Auth0.ManagementApi.EventStreamCloudEventRoleCreated value)
+        {
+            Value = value;
+        }
+
+        internal Auth0.ManagementApi.EventStreamCloudEventRoleCreated Value { get; set; }
+
+        public override string ToString() => Value.ToString() ?? "null";
+
+        public static implicit operator EventStreamSubscribeEventsResponseContent.RoleCreated(
+            Auth0.ManagementApi.EventStreamCloudEventRoleCreated value
+        ) => new(value);
+    }
+
+    /// <summary>
+    /// Discriminated union type for role.deleted
+    /// </summary>
+    [Serializable]
+    public struct RoleDeleted
+    {
+        public RoleDeleted(Auth0.ManagementApi.EventStreamCloudEventRoleDeleted value)
+        {
+            Value = value;
+        }
+
+        internal Auth0.ManagementApi.EventStreamCloudEventRoleDeleted Value { get; set; }
+
+        public override string ToString() => Value.ToString() ?? "null";
+
+        public static implicit operator EventStreamSubscribeEventsResponseContent.RoleDeleted(
+            Auth0.ManagementApi.EventStreamCloudEventRoleDeleted value
+        ) => new(value);
+    }
+
+    /// <summary>
+    /// Discriminated union type for role.updated
+    /// </summary>
+    [Serializable]
+    public struct RoleUpdated
+    {
+        public RoleUpdated(Auth0.ManagementApi.EventStreamCloudEventRoleUpdated value)
+        {
+            Value = value;
+        }
+
+        internal Auth0.ManagementApi.EventStreamCloudEventRoleUpdated Value { get; set; }
+
+        public override string ToString() => Value.ToString() ?? "null";
+
+        public static implicit operator EventStreamSubscribeEventsResponseContent.RoleUpdated(
+            Auth0.ManagementApi.EventStreamCloudEventRoleUpdated value
+        ) => new(value);
+    }
+
+    /// <summary>
     /// Discriminated union type for user.created
     /// </summary>
     [Serializable]
@@ -2334,6 +2961,46 @@ public record EventStreamSubscribeEventsResponseContent
 
         public static implicit operator EventStreamSubscribeEventsResponseContent.UserDeleted(
             Auth0.ManagementApi.EventStreamCloudEventUserDeleted value
+        ) => new(value);
+    }
+
+    /// <summary>
+    /// Discriminated union type for user.role.assigned
+    /// </summary>
+    [Serializable]
+    public struct UserRoleAssigned
+    {
+        public UserRoleAssigned(Auth0.ManagementApi.EventStreamCloudEventUserRoleAssigned value)
+        {
+            Value = value;
+        }
+
+        internal Auth0.ManagementApi.EventStreamCloudEventUserRoleAssigned Value { get; set; }
+
+        public override string ToString() => Value.ToString() ?? "null";
+
+        public static implicit operator EventStreamSubscribeEventsResponseContent.UserRoleAssigned(
+            Auth0.ManagementApi.EventStreamCloudEventUserRoleAssigned value
+        ) => new(value);
+    }
+
+    /// <summary>
+    /// Discriminated union type for user.role.deleted
+    /// </summary>
+    [Serializable]
+    public struct UserRoleDeleted
+    {
+        public UserRoleDeleted(Auth0.ManagementApi.EventStreamCloudEventUserRoleDeleted value)
+        {
+            Value = value;
+        }
+
+        internal Auth0.ManagementApi.EventStreamCloudEventUserRoleDeleted Value { get; set; }
+
+        public override string ToString() => Value.ToString() ?? "null";
+
+        public static implicit operator EventStreamSubscribeEventsResponseContent.UserRoleDeleted(
+            Auth0.ManagementApi.EventStreamCloudEventUserRoleDeleted value
         ) => new(value);
     }
 

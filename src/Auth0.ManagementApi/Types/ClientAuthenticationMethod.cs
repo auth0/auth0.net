@@ -26,6 +26,10 @@ public record ClientAuthenticationMethod : IJsonOnDeserialized
     [JsonPropertyName("self_signed_tls_client_auth")]
     public ClientAuthenticationMethodSelfSignedTlsClientAuth? SelfSignedTlsClientAuth { get; set; }
 
+    [Optional]
+    [JsonPropertyName("workload_federation")]
+    public ClientAuthenticationMethodWorkloadFederation? WorkloadFederation { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 

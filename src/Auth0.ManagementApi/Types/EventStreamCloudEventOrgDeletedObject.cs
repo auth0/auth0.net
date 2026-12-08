@@ -38,6 +38,13 @@ public record EventStreamCloudEventOrgDeletedObject : IJsonOnDeserialized
     [JsonPropertyName("metadata")]
     public Dictionary<string, object?>? Metadata { get; set; }
 
+    /// <summary>
+    /// Whether app entitlement is active for this organization.
+    /// </summary>
+    [Optional]
+    [JsonPropertyName("is_app_entitlement_active")]
+    public bool? IsAppEntitlementActive { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 

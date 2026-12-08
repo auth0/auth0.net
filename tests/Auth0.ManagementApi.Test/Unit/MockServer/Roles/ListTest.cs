@@ -16,6 +16,7 @@ public class ListTest : BaseMockServerTest
               "start": 1.1,
               "limit": 1.1,
               "total": 1.1,
+              "total_is_capped": true,
               "roles": [
                 {
                   "id": "id",

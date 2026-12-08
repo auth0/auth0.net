@@ -15,8 +15,8 @@ public record AssociateOrganizationClientGrantResponseContent : IJsonOnDeseriali
     /// ID of the client grant.
     /// </summary>
     [Optional]
-    [JsonPropertyName("id")]
-    public string? Id { get; set; }
+    [JsonPropertyName("grant_id")]
+    public string? GrantId { get; set; }
 
     /// <summary>
     /// ID of the client.
@@ -49,6 +49,16 @@ public record AssociateOrganizationClientGrantResponseContent : IJsonOnDeseriali
     [Optional]
     [JsonPropertyName("allow_any_organization")]
     public bool? AllowAnyOrganization { get; set; }
+
+    [JsonPropertyName("subject_type")]
+    public required ClientGrantSubjectTypeEnum SubjectType { get; set; }
+
+    /// <summary>
+    /// If enabled, all scopes configured on the resource server are allowed for this grant.
+    /// </summary>
+    [Optional]
+    [JsonPropertyName("allow_all_scopes")]
+    public bool? AllowAllScopes { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();

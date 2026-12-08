@@ -20,6 +20,13 @@ public record ListRolesOffsetPaginatedResponseContent : IJsonOnDeserialized
     [JsonPropertyName("total")]
     public required double Total { get; set; }
 
+    /// <summary>
+    /// True if counting stopped before reaching the true size of the result set, in which case `total` is a lower bound (the true size is `total` or greater). When false, `total` is the full count. This field may be omitted.
+    /// </summary>
+    [Optional]
+    [JsonPropertyName("total_is_capped")]
+    public bool? TotalIsCapped { get; set; }
+
     [Optional]
     [JsonPropertyName("roles")]
     public IEnumerable<Role>? Roles { get; set; }
