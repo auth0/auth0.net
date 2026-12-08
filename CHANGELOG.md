@@ -1,5 +1,13 @@
 # Change Log
 
+## [7.50.1](https://github.com/auth0/auth0.net/tree/7.50.1) (2026-12-08)
+[Full Changelog](https://github.com/auth0/auth0.net/compare/7.50.0...7.50.1)
+
+**Security**
+- bump System.Text.Json to 9.0.23 [\#1150](https://github.com/auth0/auth0.net/pull/1150) ([dependabot[bot]](https://github.com/apps/dependabot))
+- Bump Microsoft.IdentityModel.Protocols.OpenIdConnect and System.IdentityModel.Tokens.Jwt [\#1152](https://github.com/auth0/auth0.net/pull/1152) ([dependabot[bot]](https://github.com/apps/dependabot))
+- Bump PolySharp from 1.16.0 to 1.17.1 [\#1144](https://github.com/auth0/auth0.net/pull/1144) ([dependabot[bot]](https://github.com/apps/dependabot))
+
 ## [7.50.0](https://github.com/auth0/auth0.net/tree/7.50.0) (2026-11-10)
 [Full Changelog](https://github.com/auth0/auth0.net/compare/7.49.0...7.50.0)
 
