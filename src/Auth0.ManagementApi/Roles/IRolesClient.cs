@@ -12,6 +12,8 @@ public partial interface IRolesClient
     /// Retrieve a list of roles. Includes roles created in your tenant and, when `owner_id=auth0` is supplied, Auth0-managed System Roles.
     ///
     /// **Note**: The returned list does not include standard roles available for tenant members, such as Admin or Support Access.
+    ///
+    /// **Note**: When `include_totals=true`, the response may include a `total_is_capped` boolean. When `true`, `total` is a lower bound and the actual number of roles may be greater.
     /// </summary>
     Task<Pager<Role>> ListAsync(
         ListRolesRequestParameters request,

@@ -755,7 +755,7 @@ public partial class TemplatesClient : ITemplatesClient
 
     private async Task<WithRawResponse<ResetPhoneTemplateResponseContent>> ResetAsyncCore(
         string id,
-        object request,
+        ResetPhoneTemplateRequestContent request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     )
@@ -781,6 +781,7 @@ public partial class TemplatesClient : ITemplatesClient
                     Body = request,
                     QueryString = _queryString,
                     Headers = _headers,
+                    ContentType = "application/json",
                     Options = options,
                 },
                 cancellationToken
@@ -857,6 +858,18 @@ public partial class TemplatesClient : ITemplatesClient
                         );
                     case 403:
                         throw new ForbiddenError(
+                            JsonUtils.Deserialize<object>(responseBody),
+                            rawResponse: new Auth0.ManagementApi.RawResponse()
+                            {
+                                StatusCode = response.Raw.StatusCode,
+                                Url =
+                                    response.Raw.RequestMessage?.RequestUri
+                                    ?? new Uri("about:blank"),
+                                Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
+                            }
+                        );
+                    case 404:
+                        throw new NotFoundError(
                             JsonUtils.Deserialize<object>(responseBody),
                             rawResponse: new Auth0.ManagementApi.RawResponse()
                             {
@@ -1133,14 +1146,11 @@ public partial class TemplatesClient : ITemplatesClient
     }
 
     /// <example><code>
-    /// await client.Branding.Phone.Templates.ResetAsync(
-    ///     "id",
-    ///     new Dictionary&lt;object, object?&gt;() { { "key", "value" } }
-    /// );
+    /// await client.Branding.Phone.Templates.ResetAsync("id", new ResetPhoneTemplateRequestContent());
     /// </code></example>
     public WithRawResponseTask<ResetPhoneTemplateResponseContent> ResetAsync(
         string id,
-        object request,
+        ResetPhoneTemplateRequestContent request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     )

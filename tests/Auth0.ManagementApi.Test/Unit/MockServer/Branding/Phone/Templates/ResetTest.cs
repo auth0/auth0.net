@@ -1,3 +1,4 @@
+using Auth0.ManagementApi.Branding.Phone;
 using Auth0.ManagementApi.Test.Unit.MockServer;
 using Auth0.ManagementApi.Test.Utils;
 using NUnit.Framework;
@@ -12,27 +13,27 @@ public class ResetTest : BaseMockServerTest
     public async Task MockServerTest()
     {
         const string requestJson = """
-            {
-              "key": "value"
-            }
+            {}
             """;
 
         const string mockResponse = """
             {
-              "id": "x",
+              "id": "id",
               "channel": "channel",
               "customizable": true,
-              "tenant": "x",
+              "tenant": "tenant",
               "content": {
                 "syntax": "syntax",
-                "from": "x",
+                "from": "from",
                 "body": {
-                  "text": "x",
-                  "voice": "x"
+                  "text": "text",
+                  "voice": "voice"
                 }
               },
               "type": "otp_verify",
-              "disabled": true
+              "disabled": true,
+              "created_at": "2024-01-15T09:30:00.000Z",
+              "updated_at": "2024-01-15T09:30:00.000Z"
             }
             """;
 
@@ -41,6 +42,7 @@ public class ResetTest : BaseMockServerTest
                 WireMock
                     .RequestBuilders.Request.Create()
                     .WithPath("/branding/phone/templates/id/reset")
+                    .WithHeader("Content-Type", "application/json")
                     .UsingPatch()
                     .WithBodyAsJson(requestJson)
             )
@@ -53,7 +55,7 @@ public class ResetTest : BaseMockServerTest
 
         var response = await Client.Branding.Phone.Templates.ResetAsync(
             "id",
-            new Dictionary<object, object?>() { { "key", "value" } }
+            new ResetPhoneTemplateRequestContent()
         );
         JsonAssert.AreEqual(response, mockResponse);
     }

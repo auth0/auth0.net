@@ -82,6 +82,9 @@ public class UpdateTest : BaseMockServerTest
                   "sync_users": true
                 }
               },
+              "domain_aliases_config": {
+                "domain_verification": "none"
+              },
               "cross_app_access_resource_app": {
                 "status": {
                   "default_value": "enabled",
