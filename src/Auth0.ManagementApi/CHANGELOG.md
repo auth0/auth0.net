@@ -1,5 +1,38 @@
 # Change Log
 
+## [mgmt-10.8.0](https://github.com/auth0/auth0.net/tree/mgmt-10.8.0) (2026-12-09)
+[Full Changelog](https://github.com/auth0/auth0.net/compare/mgmt-10.7.0...mgmt-10.8.0)
+
+**⚠️ BREAKING CHANGES**
+
+_Phone template reset now takes a typed request - [\#1165](https://github.com/auth0/auth0.net/pull/1165) ([fern-api[bot]](https://github.com/apps/fern-api))_
+- Resetting a phone template now takes a `ResetPhoneTemplateRequestContent` instead of an untyped `object`. Code that passes a dictionary or anonymous object will fail to compile and should pass `new ResetPhoneTemplateRequestContent()` instead.
+
+_Organization client grant association response ID renamed - [\#1165](https://github.com/auth0/auth0.net/pull/1165) ([fern-api[bot]](https://github.com/apps/fern-api))_
+- The response returned when associating a client grant with an organization now exposes the grant ID as `GrantId` instead of `Id`. Code that reads `Id` will fail to compile and must use `GrantId`.
+
+_New required fields on organization client grants and phone templates - [\#1165](https://github.com/auth0/auth0.net/pull/1165) ([fern-api[bot]](https://github.com/apps/fern-api))_
+- Organization client grants now always include a subject type, and phone templates now always include their created and updated timestamps. Reading them is unaffected, but code that builds these response objects itself (for example, in tests) must now supply the new values.
+
+_Branding theme display name is now optional - [\#1165](https://github.com/auth0/auth0.net/pull/1165) ([fern-api[bot]](https://github.com/apps/fern-api))_
+- The display name on branding theme responses is now optional. Code that assumes the value is always set should handle it being absent.
+
+**Added**
+- **Metric Streams:** Create, list, retrieve, update, and delete metric streams that export tenant metrics to Amazon CloudWatch, Datadog, or an OpenTelemetry (OTLP) endpoint [\#1165](https://github.com/auth0/auth0.net/pull/1165) ([fern-api[bot]](https://github.com/apps/fern-api))
+- **Organization Templates:** Create, list, retrieve, and update organization templates that define default settings, such as allowed connection strategies, connection and user attribute profiles, and creator admin roles, for organizations. List the organizations assigned to a template, and assign, retrieve, or remove the template for an individual organization. Includes the related OAuth scopes [\#1165](https://github.com/auth0/auth0.net/pull/1165) ([fern-api[bot]](https://github.com/apps/fern-api))
+- **Workload Identity Issuers:** Create, list, retrieve, update, and delete workload identity issuers for the tenant. Applications can use the new workload federation authentication method to trust an issuer, and clients can be listed by their associated issuer. Includes the related OAuth scopes [\#1165](https://github.com/auth0/auth0.net/pull/1165) ([fern-api[bot]](https://github.com/apps/fern-api))
+- **Role and organization client event streams:** Event streams can now subscribe to role created, updated, and deleted events, user role assigned and removed events, and organization client added, updated, and removed events. Organization event payloads also report whether app entitlement is active [\#1165](https://github.com/auth0/auth0.net/pull/1165) ([fern-api[bot]](https://github.com/apps/fern-api))
+- **Connection profile domain aliases:** Connection profiles can configure domain aliases settings, including whether domain verification is required, for the connections created from them [\#1165](https://github.com/auth0/auth0.net/pull/1165) ([fern-api[bot]](https://github.com/apps/fern-api))
+- **Additional updates:** Organization client grants report their subject type and whether all scopes are allowed, phone templates report when they were created and last updated, role lists report whether the total count is capped, Universal Portals support a My Organization SSO provider management page component, and some agent, CAPTCHA, phone provider protection, and phone template operations now throw typed errors for additional status codes [\#1165](https://github.com/auth0/auth0.net/pull/1165) ([fern-api[bot]](https://github.com/apps/fern-api))
+
+**Deprecated**
+- The tenant `allow_legacy_delegation_grant_types` flag is deprecated. It only lets first-party applications add the legacy delegation grant types and does not enable the `/delegation` endpoint [\#1165](https://github.com/auth0/auth0.net/pull/1165) ([fern-api[bot]](https://github.com/apps/fern-api))
+
+**Security**
+- Bump `System.Text.Json` to `9.0.23` [\#1156](https://github.com/auth0/auth0.net/pull/1156) ([kailash-b](https://github.com/kailash-b))
+- Bump `System.Net.ServerSentEvents` to `9.0.23` [\#1155](https://github.com/auth0/auth0.net/pull/1155) ([kailash-b](https://github.com/kailash-b))
+- Bump `Microsoft.Bcl.AsyncInterfaces` to `9.0.23` [\#1154](https://github.com/auth0/auth0.net/pull/1154) ([kailash-b](https://github.com/kailash-b))
+
 ## [mgmt-10.7.0](https://github.com/auth0/auth0.net/tree/mgmt-10.7.0) (2026-11-23)
 [Full Changelog](https://github.com/auth0/auth0.net/compare/mgmt-10.6.0...mgmt-10.7.0)
 
