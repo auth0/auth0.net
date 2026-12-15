@@ -25,6 +25,12 @@
     <PackageReference Include="Xunit.SkippableFact" Version="1.3.12" />
     <DotNetCliToolReference Include="dotnet-xunit" Version="2.3.1" />
   </ItemGroup>
+  <!-- Optional: run the tests against another Microsoft.IdentityModel version than the one Auth0.AuthenticationApi
+       declares, for example the latest 8.x: dotnet test -p:IdentityModelVersion=8.* -->
+  <ItemGroup Condition="'$(IdentityModelVersion)' != ''">
+    <PackageReference Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" Version="$(IdentityModelVersion)" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="$(IdentityModelVersion)" />
+  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\Auth0.Core\Auth0.Core.csproj" />
     <ProjectReference Include="..\..\src\Auth0.AuthenticationApi\Auth0.AuthenticationApi.csproj" />
