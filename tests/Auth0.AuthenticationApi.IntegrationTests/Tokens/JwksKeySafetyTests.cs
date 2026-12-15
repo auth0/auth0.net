@@ -106,6 +106,11 @@ public class JwksKeySafetyTests
             // not from a validation exception. The token is still rejected, which is what matters for key
             // safety, so this layout asserts only that. Do not tighten it to an exception type: the type
             // belongs to IdentityModel and may change with it.
+            // Positive control: the same key list must load and verify an untampered token, so that "rejected"
+            // below means rejected for the signature and not because the key list failed to load.
+            var valid = CreateRs256Token(withKid: true, tamper: false);
+            Assert.Equal(valid, (await GetToken(keyList, valid)).IdToken);
+
             var exception = await Record.ExceptionAsync(() => GetToken(keyList, token));
             output.WriteLine($"{keyList}: {exception?.GetType().FullName}");
             Assert.NotNull(exception);
