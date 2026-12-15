@@ -23,8 +23,7 @@ namespace Auth0.AuthenticationApi.IntegrationTests.Tokens;
 ///
 /// Offline: the tokens, the discovery document and the key list are served by a fake connection to
 /// <see cref="AuthenticationApiClient.GetTokenAsync(AuthorizationCodeTokenRequest, CancellationToken)"/>.
-/// This file only uses public API and has no other dependency on this test project, so it is also linked
-/// into the Auth0.AuthenticationApi.KeySafetyTests project, which runs it on .NET Framework.
+/// This file only uses public API of the SDK.
 ///
 /// Where <c>MLDsa.IsSupported</c> is true, the <c>AKP</c> key is a real ML-DSA public key, so IdentityModel
 /// resolves it. Elsewhere it is a placeholder of the same size (not a valid key).
