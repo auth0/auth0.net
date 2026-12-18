@@ -63,7 +63,7 @@ jobs:
           tar -czvf "$WORKSPACE/$ARTIFACT_NAME" "$WORKSPACE/nuget"
       
       - id: get_version
-        uses: auth0/sdk-actions/common/get-version@d1ff1efcce079e91374da3cae7bfff21f312c505 # v0.1.0
+        uses: auth0/sdk-actions/common/get-version@0a700ad53db5b362d58f547c7a73127e7ad85090 # v0.2.0
 
       - name: Run RL Scanner
         id: rl-scan-conclusion
