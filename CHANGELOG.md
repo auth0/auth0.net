@@ -1,5 +1,11 @@
 # Change Log
 
+## [7.51.0](https://github.com/auth0/auth0.net/tree/7.51.0) (2026-12-21)
+[Full Changelog](https://github.com/auth0/auth0.net/compare/7.50.1...7.51.0)
+
+**Security**
+- chore: reference `Microsoft.Bcl.Cryptography` 10.0.16 explicitly [\#1170](https://github.com/auth0/auth0.net/pull/1170) ([frederikprijck](https://github.com/frederikprijck))
+
 ## [7.50.1](https://github.com/auth0/auth0.net/tree/7.50.1) (2026-12-08)
 [Full Changelog](https://github.com/auth0/auth0.net/compare/7.50.0...7.50.1)
 
