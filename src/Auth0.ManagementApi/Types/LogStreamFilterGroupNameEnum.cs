@@ -80,6 +80,10 @@ public readonly record struct LogStreamFilterGroupNameEnum : IStringEnum
         Values.AgentGatewayOperationSuccess
     );
 
+    public static readonly LogStreamFilterGroupNameEnum ExperimentNotification = new(
+        Values.ExperimentNotification
+    );
+
     public static readonly LogStreamFilterGroupNameEnum Other = new(Values.Other);
 
     public LogStreamFilterGroupNameEnum(string value)
@@ -222,6 +226,8 @@ public readonly record struct LogStreamFilterGroupNameEnum : IStringEnum
         public const string AgentGatewayOperationFail = "agent_gateway.operation.fail";
 
         public const string AgentGatewayOperationSuccess = "agent_gateway.operation.success";
+
+        public const string ExperimentNotification = "experiment.notification";
 
         public const string Other = "other";
     }

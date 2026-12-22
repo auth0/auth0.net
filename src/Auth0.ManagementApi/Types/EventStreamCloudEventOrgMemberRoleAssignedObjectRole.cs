@@ -26,6 +26,14 @@ public record EventStreamCloudEventOrgMemberRoleAssignedObjectRole : IJsonOnDese
     [JsonPropertyName("name")]
     public required string Name { get; set; }
 
+    [Optional]
+    [JsonPropertyName("type")]
+    public EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType? Type { get; set; }
+
+    [Optional]
+    [JsonPropertyName("owner_id")]
+    public EventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerId? OwnerId { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 

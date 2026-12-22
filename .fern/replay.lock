@@ -108,14 +108,20 @@ generations:
     cli_version: unknown
     generator_versions:
       fernapi/fern-csharp-sdk: 2.92.4
-current_generation: d02009ab9b6a572090f6d9813b726cbe592c43ad
+  - commit_sha: 73ad851fcdab6b6c1980c89b963c6f1bc7edc989
+    tree_hash: 0f0e8f379360bfa20fc6c6e44bac30e963152da8
+    timestamp: 2026-12-22T05:41:40.290Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-csharp-sdk: 2.92.4
+current_generation: 73ad851fcdab6b6c1980c89b963c6f1bc7edc989
 patches:
   - id: patch-4a7a2c3e
     content_hash: sha256:afae223b4593598543491ca12e36149571f886b494dcf4311dcea092548f7bd0
     original_commit: 4a7a2c3e44bfc06c1f164a3c6ef0ae748ce3075b
     original_message: Adds extension to convert UserDateSchema to DateTime
     original_author: Kailash B <kailash.b@okta.com>
-    base_generation: d02009ab9b6a572090f6d9813b726cbe592c43ad
+    base_generation: 73ad851fcdab6b6c1980c89b963c6f1bc7edc989
     files:
       - tests/Auth0.ManagementApi.Test/Unit/Extensions/UserDateSchemaExtensionsTest.cs
     patch_content: |
@@ -323,7 +329,7 @@ patches:
     original_commit: f898e213a3bde5c59096e7f5eb940e6fd76c26d8
     original_message: Customer customizations (composite)
     original_author: composite
-    base_generation: d02009ab9b6a572090f6d9813b726cbe592c43ad
+    base_generation: 73ad851fcdab6b6c1980c89b963c6f1bc7edc989
     files:
       - src/Auth0.ManagementApi/Core/JsonConfiguration.cs
       - tests/Auth0.ManagementApi.Test/Auth0.ManagementApi.Test.csproj
@@ -737,7 +743,7 @@ patches:
     original_commit: a4ee94c4b6b4ad1f881465e6680286ef144d2b4f
     original_message: "mgmt: Removed unwanted files"
     original_author: Kailash B <kailash.b@okta.com>
-    base_generation: d02009ab9b6a572090f6d9813b726cbe592c43ad
+    base_generation: 73ad851fcdab6b6c1980c89b963c6f1bc7edc989
     files:
       - tests/Auth0.ManagementApi.Test/Unit/Extensions/UserDateSchemaExtensionsTest.cs
     patch_content: |
@@ -945,7 +951,7 @@ patches:
     original_commit: f2415ebd2fef2e96471b0d89fbcb35fadec37c0c
     original_message: "chore: Adds CLAUDE.md and AGENTS.md"
     original_author: Kailash B <kailash.b@okta.com>
-    base_generation: d02009ab9b6a572090f6d9813b726cbe592c43ad
+    base_generation: 73ad851fcdab6b6c1980c89b963c6f1bc7edc989
     files:
       - references/code-style.md
       - references/commands.md
@@ -1411,7 +1417,7 @@ patches:
     original_commit: c551b36c72ddde8c84bff167b318fcf6d15a9e31
     original_message: "build: Build fix"
     original_author: Kailash B <kailash.b@okta.com>
-    base_generation: d02009ab9b6a572090f6d9813b726cbe592c43ad
+    base_generation: 73ad851fcdab6b6c1980c89b963c6f1bc7edc989
     files:
       - src/Auth0.ManagementApi/Core/Public/ClientOptions.cs
       - tests/Auth0.ManagementApi.Test/Unit/Extensions/UserDateSchemaExtensionsTest.cs
@@ -1730,7 +1736,7 @@ patches:
     original_commit: 83707d13089d52e2aa94a37c46a9d430efbfaab1
     original_message: "build: Build fix"
     original_author: Kailash B <kailash.b@okta.com>
-    base_generation: d02009ab9b6a572090f6d9813b726cbe592c43ad
+    base_generation: 73ad851fcdab6b6c1980c89b963c6f1bc7edc989
     files:
       - src/Auth0.ManagementApi/Core/Public/ClientOptions.cs
       - tests/Auth0.ManagementApi.Test/Unit/Extensions/UserDateSchemaExtensionsTest.cs
@@ -2049,12 +2055,12 @@ patches:
     original_commit: 46f0a50535dbb7bd96bed2c1f9bdcc8c64c75ca8
     original_message: "mgmt: Bump System.Net.ServerSentEvents to 9.0.23 (#1155)"
     original_author: Kailash B <kaish95@gmail.com>
-    base_generation: d02009ab9b6a572090f6d9813b726cbe592c43ad
+    base_generation: 73ad851fcdab6b6c1980c89b963c6f1bc7edc989
     files:
       - src/Auth0.ManagementApi/Auth0.ManagementApi.csproj
     patch_content: |+
       diff --git a/src/Auth0.ManagementApi/Auth0.ManagementApi.csproj b/src/Auth0.ManagementApi/Auth0.ManagementApi.csproj
-      index 50b8bed4..5314b299 100644
+      index 510a63ba..3f4b13a8 100644
       --- a/src/Auth0.ManagementApi/Auth0.ManagementApi.csproj
       +++ b/src/Auth0.ManagementApi/Auth0.ManagementApi.csproj
       @@ -42,10 +42,10 @@
@@ -2079,7 +2085,7 @@ patches:
             <ImplicitUsings>enable</ImplicitUsings>
             <LangVersion>12</LangVersion>
             <Nullable>enable</Nullable>
-            <Version>7.50.1</Version>
+            <Version>7.51.0</Version>
             <AssemblyVersion>$(Version)</AssemblyVersion>
             <FileVersion>$(Version)</FileVersion>
             <PackageReadmeFile Condition="Exists('..\..\README.md')">README.md</PackageReadmeFile>
@@ -2143,3 +2149,4 @@ patches:
             Condition="Exists('Auth0.ManagementApi.Custom.props')"
           />
         </Project>
+    user_owned: true

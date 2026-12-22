@@ -58,6 +58,8 @@ public readonly record struct PromptGroupNameEnum : IStringEnum
 
     public static readonly PromptGroupNameEnum MfaWebauthn = new(Values.MfaWebauthn);
 
+    public static readonly PromptGroupNameEnum MfaPasskey = new(Values.MfaPasskey);
+
     public static readonly PromptGroupNameEnum MfaSms = new(Values.MfaSms);
 
     public static readonly PromptGroupNameEnum MfaEmail = new(Values.MfaEmail);
@@ -229,6 +231,8 @@ public readonly record struct PromptGroupNameEnum : IStringEnum
         public const string MfaPhone = "mfa-phone";
 
         public const string MfaWebauthn = "mfa-webauthn";
+
+        public const string MfaPasskey = "mfa-passkey";
 
         public const string MfaSms = "mfa-sms";
 

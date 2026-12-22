@@ -4,7 +4,6 @@ using Auth0.ManagementApi.Core;
 using Auth0.ManagementApi.Emails;
 using Auth0.ManagementApi.Experimentation;
 using Auth0.ManagementApi.Tenants;
-using Auth0.ManagementApi.VerifiableCredentials;
 
 namespace Auth0.ManagementApi;
 
@@ -95,7 +94,6 @@ public partial class ManagementApiClient : IManagementApiClient
         Keys = new Auth0.ManagementApi.Keys.KeysClient(_client);
         RiskAssessments = new Auth0.ManagementApi.RiskAssessments.RiskAssessmentsClient(_client);
         Tenants = new TenantsClient(_client);
-        VerifiableCredentials = new VerifiableCredentialsClient(_client);
     }
 
     public IActionsClient Actions { get; }
@@ -199,6 +197,4 @@ public partial class ManagementApiClient : IManagementApiClient
     public Auth0.ManagementApi.RiskAssessments.IRiskAssessmentsClient RiskAssessments { get; }
 
     public ITenantsClient Tenants { get; }
-
-    public IVerifiableCredentialsClient VerifiableCredentials { get; }
 }

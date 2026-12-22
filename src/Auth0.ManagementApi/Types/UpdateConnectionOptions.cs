@@ -171,6 +171,38 @@ public record UpdateConnectionOptions : IJsonOnDeserialized, IJsonOnSerializing
     public ConnectionDpopSigningAlgEnum? DpopSigningAlg { get; set; }
 
     [Optional]
+    [JsonPropertyName("id_token_encrypted_response_alg")]
+    public ConnectionIdTokenEncryptedResponseAlgEnum? IdTokenEncryptedResponseAlg { get; set; }
+
+    [Optional]
+    [JsonPropertyName("id_token_encrypted_response_encs")]
+    public IEnumerable<ConnectionIdTokenEncryptedResponseEncEnum>? IdTokenEncryptedResponseEncs { get; set; }
+
+    [Optional]
+    [JsonPropertyName("require_id_token_encrypted_response")]
+    public bool? RequireIdTokenEncryptedResponse { get; set; }
+
+    [Optional]
+    [JsonPropertyName("require_userinfo_encrypted_response")]
+    public bool? RequireUserinfoEncryptedResponse { get; set; }
+
+    [Optional]
+    [JsonPropertyName("require_userinfo_signed_response")]
+    public bool? RequireUserinfoSignedResponse { get; set; }
+
+    [Optional]
+    [JsonPropertyName("userinfo_encrypted_response_alg")]
+    public ConnectionUserinfoEncryptedResponseAlgEnum? UserinfoEncryptedResponseAlg { get; set; }
+
+    [Optional]
+    [JsonPropertyName("userinfo_encrypted_response_encs")]
+    public IEnumerable<ConnectionUserinfoEncryptedResponseEncEnum>? UserinfoEncryptedResponseEncs { get; set; }
+
+    [Optional]
+    [JsonPropertyName("userinfo_signed_response_algs")]
+    public IEnumerable<ConnectionUserinfoSignedResponseAlgEnum>? UserinfoSignedResponseAlgs { get; set; }
+
+    [Optional]
     [JsonPropertyName("enable_pushed_authorization_requests")]
     public bool? EnablePushedAuthorizationRequests { get; set; }
 

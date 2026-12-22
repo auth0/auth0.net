@@ -26,7 +26,7 @@ public record SelfServiceProfileSsoTicketProvisioningConfig : IJsonOnDeserialize
     public SelfServiceProfileSsoTicketGoogleWorkspaceConfig? GoogleWorkspace { get; set; }
 
     /// <summary>
-    /// Lifetime of the tokens in seconds. Must be greater than 900. If not provided, the tokens don't expire.
+    /// Lifetime of the tokens in seconds. Must be greater than or equal to 900. If not provided, the tokens don't expire.
     /// </summary>
     [Nullable, Optional]
     [JsonPropertyName("token_lifetime")]

@@ -45,6 +45,14 @@ public record ConnectionOptionsCommonOidc : IJsonOnDeserialized, IJsonOnSerializ
     public string? IconUrl { get; set; }
 
     [Optional]
+    [JsonPropertyName("id_token_encrypted_response_alg")]
+    public ConnectionIdTokenEncryptedResponseAlgEnum? IdTokenEncryptedResponseAlg { get; set; }
+
+    [Optional]
+    [JsonPropertyName("id_token_encrypted_response_encs")]
+    public IEnumerable<ConnectionIdTokenEncryptedResponseEncEnum>? IdTokenEncryptedResponseEncs { get; set; }
+
+    [Optional]
     [JsonPropertyName("id_token_session_expiry_supported")]
     public bool? IdTokenSessionExpirySupported { get; set; }
 
@@ -67,6 +75,10 @@ public record ConnectionOptionsCommonOidc : IJsonOnDeserialized, IJsonOnSerializ
     [Optional]
     [JsonPropertyName("pushed_authorization_request_endpoint")]
     public string? PushedAuthorizationRequestEndpoint { get; set; }
+
+    [Optional]
+    [JsonPropertyName("require_id_token_encrypted_response")]
+    public bool? RequireIdTokenEncryptedResponse { get; set; }
 
     [Optional]
     [JsonPropertyName("scope")]

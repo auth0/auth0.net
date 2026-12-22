@@ -26,6 +26,14 @@ public record EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRole : IJso
     [JsonPropertyName("name")]
     public required string Name { get; set; }
 
+    [Optional]
+    [JsonPropertyName("type")]
+    public EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType? Type { get; set; }
+
+    [Optional]
+    [JsonPropertyName("owner_id")]
+    public EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleOwnerId? OwnerId { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 
