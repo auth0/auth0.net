@@ -3,7 +3,6 @@ using Auth0.ManagementApi.AttackProtection;
 using Auth0.ManagementApi.Emails;
 using Auth0.ManagementApi.Experimentation;
 using Auth0.ManagementApi.Tenants;
-using Auth0.ManagementApi.VerifiableCredentials;
 
 namespace Auth0.ManagementApi;
 
@@ -60,5 +59,4 @@ public partial interface IManagementApiClient
     public Auth0.ManagementApi.Keys.IKeysClient Keys { get; }
     public Auth0.ManagementApi.RiskAssessments.IRiskAssessmentsClient RiskAssessments { get; }
     public ITenantsClient Tenants { get; }
-    public IVerifiableCredentialsClient VerifiableCredentials { get; }
 }

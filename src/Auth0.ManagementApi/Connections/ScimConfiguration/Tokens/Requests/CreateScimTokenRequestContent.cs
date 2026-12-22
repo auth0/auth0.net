@@ -14,7 +14,7 @@ public record CreateScimTokenRequestContent
     public IEnumerable<string>? Scopes { get; set; }
 
     /// <summary>
-    /// Lifetime of the token in seconds. Must be greater than 900
+    /// Lifetime of the token in seconds. Must be greater than or equal to 900.
     /// </summary>
     [Nullable, Optional]
     [JsonPropertyName("token_lifetime")]

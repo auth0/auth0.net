@@ -26,6 +26,14 @@ public record EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRole : IJs
     [JsonPropertyName("name")]
     public required string Name { get; set; }
 
+    [Optional]
+    [JsonPropertyName("type")]
+    public EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType? Type { get; set; }
+
+    [Optional]
+    [JsonPropertyName("owner_id")]
+    public EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleOwnerId? OwnerId { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 

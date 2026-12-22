@@ -26,6 +26,14 @@ public record EventStreamCloudEventOrgMemberRoleDeletedObjectRole : IJsonOnDeser
     [JsonPropertyName("name")]
     public required string Name { get; set; }
 
+    [Optional]
+    [JsonPropertyName("type")]
+    public EventStreamCloudEventOrgMemberRoleDeletedObjectRoleType? Type { get; set; }
+
+    [Optional]
+    [JsonPropertyName("owner_id")]
+    public EventStreamCloudEventOrgMemberRoleDeletedObjectRoleOwnerId? OwnerId { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 

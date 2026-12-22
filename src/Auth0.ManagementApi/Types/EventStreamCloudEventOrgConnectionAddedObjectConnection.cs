@@ -4,6 +4,9 @@ using global::System.Text.Json.Serialization;
 
 namespace Auth0.ManagementApi;
 
+/// <summary>
+/// A reference to a connection containing only the connection ID.
+/// </summary>
 [Serializable]
 public record EventStreamCloudEventOrgConnectionAddedObjectConnection : IJsonOnDeserialized
 {

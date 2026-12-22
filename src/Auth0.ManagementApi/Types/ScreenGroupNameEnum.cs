@@ -94,6 +94,10 @@ public readonly record struct ScreenGroupNameEnum : IStringEnum
         Values.ResetPasswordMfaWebauthnPlatformChallenge
     );
 
+    public static readonly ScreenGroupNameEnum ResetPasswordMfaPasskeyChallenge = new(
+        Values.ResetPasswordMfaPasskeyChallenge
+    );
+
     public static readonly ScreenGroupNameEnum ResetPasswordMfaWebauthnRoamingChallenge = new(
         Values.ResetPasswordMfaWebauthnRoamingChallenge
     );
@@ -178,6 +182,16 @@ public readonly record struct ScreenGroupNameEnum : IStringEnum
 
     public static readonly ScreenGroupNameEnum MfaWebauthnNotAvailableError = new(
         Values.MfaWebauthnNotAvailableError
+    );
+
+    public static readonly ScreenGroupNameEnum MfaPasskeyChallenge = new(
+        Values.MfaPasskeyChallenge
+    );
+
+    public static readonly ScreenGroupNameEnum MfaPasskeyError = new(Values.MfaPasskeyError);
+
+    public static readonly ScreenGroupNameEnum MfaPasskeyNotAvailableError = new(
+        Values.MfaPasskeyNotAvailableError
     );
 
     public static readonly ScreenGroupNameEnum MfaCountryCodes = new(Values.MfaCountryCodes);
@@ -443,6 +457,9 @@ public readonly record struct ScreenGroupNameEnum : IStringEnum
         public const string ResetPasswordMfaWebauthnPlatformChallenge =
             "reset-password-mfa-webauthn-platform-challenge";
 
+        public const string ResetPasswordMfaPasskeyChallenge =
+            "reset-password-mfa-passkey-challenge";
+
         public const string ResetPasswordMfaWebauthnRoamingChallenge =
             "reset-password-mfa-webauthn-roaming-challenge";
 
@@ -503,6 +520,12 @@ public readonly record struct ScreenGroupNameEnum : IStringEnum
         public const string MfaWebauthnError = "mfa-webauthn-error";
 
         public const string MfaWebauthnNotAvailableError = "mfa-webauthn-not-available-error";
+
+        public const string MfaPasskeyChallenge = "mfa-passkey-challenge";
+
+        public const string MfaPasskeyError = "mfa-passkey-error";
+
+        public const string MfaPasskeyNotAvailableError = "mfa-passkey-not-available-error";
 
         public const string MfaCountryCodes = "mfa-country-codes";
 

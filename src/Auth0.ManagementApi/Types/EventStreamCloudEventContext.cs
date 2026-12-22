@@ -37,6 +37,10 @@ public record EventStreamCloudEventContext : IJsonOnDeserialized
     [JsonPropertyName("transaction")]
     public EventStreamCloudEventContextTransaction? Transaction { get; set; }
 
+    [Optional]
+    [JsonPropertyName("origin")]
+    public EventStreamCloudEventContextOrigin? Origin { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 

@@ -22,6 +22,13 @@ public record PostConnectionKeysRequestContent : IJsonOnDeserialized
     [JsonPropertyName("signing_alg")]
     public PostConnectionKeysAlgEnum? SigningAlg { get; set; }
 
+    /// <summary>
+    /// Selected key-management algorithm for the encryption key. Only applicable when key_use is "encryption".
+    /// </summary>
+    [Optional]
+    [JsonPropertyName("encryption_alg")]
+    public ConnectionIdTokenEncryptedResponseAlgEnum? EncryptionAlg { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 

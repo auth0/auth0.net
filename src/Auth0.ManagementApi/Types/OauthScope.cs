@@ -1335,26 +1335,6 @@ public readonly record struct OauthScope : IStringEnum
     public static readonly OauthScope UpdateUsersAppMetadata = new(Values.UpdateUsersAppMetadata);
 
     /// <summary>
-    /// Create Vdcs Templates
-    /// </summary>
-    public static readonly OauthScope CreateVdcsTemplates = new(Values.CreateVdcsTemplates);
-
-    /// <summary>
-    /// Read Vdcs Templates
-    /// </summary>
-    public static readonly OauthScope ReadVdcsTemplates = new(Values.ReadVdcsTemplates);
-
-    /// <summary>
-    /// Update Vdcs Templates
-    /// </summary>
-    public static readonly OauthScope UpdateVdcsTemplates = new(Values.UpdateVdcsTemplates);
-
-    /// <summary>
-    /// Delete Vdcs Templates
-    /// </summary>
-    public static readonly OauthScope DeleteVdcsTemplates = new(Values.DeleteVdcsTemplates);
-
-    /// <summary>
     /// Create Client Profiles
     /// </summary>
     public static readonly OauthScope CreateClientProfiles = new(Values.CreateClientProfiles);
@@ -1447,6 +1427,13 @@ public readonly record struct OauthScope : IStringEnum
     /// </summary>
     public static readonly OauthScope UpdateOrganizationTemplates = new(
         Values.UpdateOrganizationTemplates
+    );
+
+    /// <summary>
+    /// Delete Organization Templates
+    /// </summary>
+    public static readonly OauthScope DeleteOrganizationTemplates = new(
+        Values.DeleteOrganizationTemplates
     );
 
     /// <summary>
@@ -2791,26 +2778,6 @@ public readonly record struct OauthScope : IStringEnum
         public const string UpdateUsersAppMetadata = "update:users_app_metadata";
 
         /// <summary>
-        /// Create Vdcs Templates
-        /// </summary>
-        public const string CreateVdcsTemplates = "create:vdcs_templates";
-
-        /// <summary>
-        /// Read Vdcs Templates
-        /// </summary>
-        public const string ReadVdcsTemplates = "read:vdcs_templates";
-
-        /// <summary>
-        /// Update Vdcs Templates
-        /// </summary>
-        public const string UpdateVdcsTemplates = "update:vdcs_templates";
-
-        /// <summary>
-        /// Delete Vdcs Templates
-        /// </summary>
-        public const string DeleteVdcsTemplates = "delete:vdcs_templates";
-
-        /// <summary>
         /// Create Client Profiles
         /// </summary>
         public const string CreateClientProfiles = "create:client_profiles";
@@ -2884,6 +2851,11 @@ public readonly record struct OauthScope : IStringEnum
         /// Update Organization Templates
         /// </summary>
         public const string UpdateOrganizationTemplates = "update:organization_templates";
+
+        /// <summary>
+        /// Delete Organization Templates
+        /// </summary>
+        public const string DeleteOrganizationTemplates = "delete:organization_templates";
 
         /// <summary>
         /// Create Universal Portals

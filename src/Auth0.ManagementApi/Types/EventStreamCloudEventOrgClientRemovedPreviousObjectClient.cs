@@ -4,6 +4,9 @@ using global::System.Text.Json.Serialization;
 
 namespace Auth0.ManagementApi;
 
+/// <summary>
+/// A reference to a client containing only the client ID.
+/// </summary>
 [Serializable]
 public record EventStreamCloudEventOrgClientRemovedPreviousObjectClient : IJsonOnDeserialized
 {
@@ -12,7 +15,7 @@ public record EventStreamCloudEventOrgClientRemovedPreviousObjectClient : IJsonO
         new Dictionary<string, JsonElement>();
 
     /// <summary>
-    /// The ID of the client.
+    /// The client identifier.
     /// </summary>
     [JsonPropertyName("id")]
     public required string Id { get; set; }

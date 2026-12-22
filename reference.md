@@ -7216,6 +7216,60 @@ await client.OrganizationTemplates.GetAsync("id");
 </dl>
 </details>
 
+<details><summary><code>client.OrganizationTemplates.<a href="/src/Auth0.ManagementApi/OrganizationTemplates/OrganizationTemplatesClient.cs">DeleteAsync</a>(id) -> WithRawResponseTask</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete an Organization Template. The request is idempotent: it returns 204 whether or not the template exists. The default template cannot be deleted: set another template as the default first. A template assigned to at least one Organization cannot be deleted: unassign the Organizations first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.OrganizationTemplates.DeleteAsync("id");
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — Organization Template identifier.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.OrganizationTemplates.<a href="/src/Auth0.ManagementApi/OrganizationTemplates/OrganizationTemplatesClient.cs">UpdateAsync</a>(id, UpdateOrganizationTemplateRequestContent { ... }) -> WithRawResponseTask&lt;OrganizationTemplate&gt;</code></summary>
 <dl>
 <dd>
@@ -30243,305 +30297,6 @@ await client.Users.EffectiveRoles.Sources.Groups.ListAsync(
 <dd>
 
 **request:** `ListUserRoleSourceGroupsRequestParameters` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## VerifiableCredentials Verification Templates
-<details><summary><code>client.VerifiableCredentials.Verification.Templates.<a href="/src/Auth0.ManagementApi/VerifiableCredentials/Verification/Templates/TemplatesClient.cs">ListAsync</a>(ListVerifiableCredentialTemplatesRequestParameters { ... }) -> Pager&lt;VerifiableCredentialTemplateResponse&gt;</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-List verifiable credential templates.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```csharp
-await client.VerifiableCredentials.Verification.Templates.ListAsync(
-    new ListVerifiableCredentialTemplatesRequestParameters { From = "from", Take = 1 }
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `ListVerifiableCredentialTemplatesRequestParameters` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.VerifiableCredentials.Verification.Templates.<a href="/src/Auth0.ManagementApi/VerifiableCredentials/Verification/Templates/TemplatesClient.cs">CreateAsync</a>(CreateVerifiableCredentialTemplateRequestContent { ... }) -> WithRawResponseTask&lt;CreateVerifiableCredentialTemplateResponseContent&gt;</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Create a verifiable credential template.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```csharp
-await client.VerifiableCredentials.Verification.Templates.CreateAsync(
-    new CreateVerifiableCredentialTemplateRequestContent
-    {
-        Name = "name",
-        Type = "type",
-        Dialect = "dialect",
-        Presentation = new MdlPresentationRequest
-        {
-            OrgIso1801351MDl = new MdlPresentationRequestProperties
-            {
-                OrgIso1801351 = new MdlPresentationProperties(),
-            },
-        },
-        WellKnownTrustedIssuers = "well_known_trusted_issuers",
-    }
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `CreateVerifiableCredentialTemplateRequestContent` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.VerifiableCredentials.Verification.Templates.<a href="/src/Auth0.ManagementApi/VerifiableCredentials/Verification/Templates/TemplatesClient.cs">GetAsync</a>(id) -> WithRawResponseTask&lt;GetVerifiableCredentialTemplateResponseContent&gt;</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Get a verifiable credential template.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```csharp
-await client.VerifiableCredentials.Verification.Templates.GetAsync("id");
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `string` — ID of the template to retrieve.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.VerifiableCredentials.Verification.Templates.<a href="/src/Auth0.ManagementApi/VerifiableCredentials/Verification/Templates/TemplatesClient.cs">DeleteAsync</a>(id) -> WithRawResponseTask</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Delete a verifiable credential template.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```csharp
-await client.VerifiableCredentials.Verification.Templates.DeleteAsync("id");
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `string` — ID of the template to retrieve.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.VerifiableCredentials.Verification.Templates.<a href="/src/Auth0.ManagementApi/VerifiableCredentials/Verification/Templates/TemplatesClient.cs">UpdateAsync</a>(id, UpdateVerifiableCredentialTemplateRequestContent { ... }) -> WithRawResponseTask&lt;UpdateVerifiableCredentialTemplateResponseContent&gt;</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Update a verifiable credential template.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```csharp
-await client.VerifiableCredentials.Verification.Templates.UpdateAsync(
-    "id",
-    new UpdateVerifiableCredentialTemplateRequestContent()
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `string` — ID of the template to retrieve.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `UpdateVerifiableCredentialTemplateRequestContent` 
     
 </dd>
 </dl>
